@@ -248,6 +248,9 @@ Djehuti.sln
       Domain.fs
       TextAnalysis.fs
       Measurement.fs
+      Storage.fs
+      Ingestion.fs
+      JsonInterop.fs
   tests/
     Djehuti.Core.Tests/
       Tests.fs
@@ -257,7 +260,7 @@ Djehuti.sln
 
 The `Djehuti.Core` project contains the functional core.
 
-It is currently split into three files:
+It is currently split into six working parts:
 
 #### Domain.fs
 
@@ -313,6 +316,53 @@ Contains protocol-level measurement functions:
 - dissipation checks
 
 This layer is where measurement validity starts to matter.
+
+#### Storage.fs
+
+Defines the storage monad and persistence ports:
+
+- `Storage<'a>`
+- `StorageContext`
+- `DjehutiError`
+- session, turn, shock-trial, calibration, observable-vector, and attractor-event stores
+- in-memory storage for tests and early protocol development
+
+Storage is modeled as:
+
+```fsharp
+StorageContext -> Async<Result<'a, DjehutiError>>
+```
+
+This lets protocol code compose persistence work without caring whether the backing store is in-memory, JSONL, SQLite, Postgres, or another scientific data system.
+
+#### Ingestion.fs
+
+Defines how data comes into Djehuti.
+
+Djehuti does not fetch model conversations directly in the core. It receives ordered observations from a data source:
+
+- integer logical time
+- prompt
+- response
+- session id
+- model id
+- sampling strategy
+- source identity
+- optional wall-clock timestamp
+
+Formal time is `sequenceIndex`, not elapsed wall-clock time.
+
+#### JsonInterop.fs
+
+Defines the first concrete interchange format:
+
+- JSON reader
+- JSON writer
+- JSON-backed `IDataSource`
+- constants/config object support
+- plain prompt-response interaction arrays
+
+This is the compatibility path for scientific workflows where datasets, calibration constants, and replayable observations need to move across tools.
 
 ## Design Direction
 
@@ -388,6 +438,9 @@ Implemented so far:
 - Window Inequality feasibility check
 - marginal estimate shape
 - energy and dissipation check primitives
+- storage monad and in-memory storage adapter
+- provider-neutral ingestion events and data-source boundary
+- JSON reader/writer for scientific interchange
 - initial xUnit test suite
 
 Known near-term work:
@@ -401,6 +454,18 @@ Known near-term work:
 - add structured report export
 - expand tests around invalid measurement states
 
+## Wiki Contents
+
+The wiki is organized around the working parts of the system:
+
+- [[System Architecture]]
+- [[Domain Model]]
+- [[Measurement Core]]
+- [[Storage Monad]]
+- [[Ingestion and Data Sources]]
+- [[JSON Interop]]
+- [[Testing and Current Status]]
+
 ## Philosophy
 
 Djehuti should be strict where measurement theory is strict and flexible where implementation details are still open.
@@ -410,4 +475,3 @@ The goal is not to make every ISD quantity easy to compute. The goal is to make 
 In short:
 
 > Djehuti is a measurement instrument, not a storytelling engine.
-
