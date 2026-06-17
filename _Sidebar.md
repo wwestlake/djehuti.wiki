@@ -11,17 +11,17 @@
 
 ## Working Parts
 
-- [[Domain Model|Domain.fs]]
-- [[Domain Model|TextAnalysis.fs]]
-- [[Measurement Core|Measurement.fs]]
-- [[Storage Monad|Storage.fs]]
-- [[Ingestion and Data Sources|Ingestion.fs]]
-- [[JSON Interop|JsonInterop.fs]]
+- [[Domain.fs|Domain-fs]]
+- [[TextAnalysis.fs|TextAnalysis-fs]]
+- [[Measurement.fs|Measurement-fs]]
+- [[Storage.fs|Storage-fs]]
+- [[Ingestion.fs|Ingestion-fs]]
+- [[JsonInterop.fs|JsonInterop-fs]]
 
 ## Protocol Themes
 
-- [[Home|Pure Observability]]
-- [[Measurement Core|Marginal-only reporting]]
-- [[Measurement Core|Calibration before measurement]]
-- [[Ingestion and Data Sources|Integer logical time]]
-- [[JSON Interop|JSON scientific interchange]]
+- [[Pure Observability|Pure-Observability]]
+- [[Marginal-only reporting|Marginal-only-reporting]]
+- [[Calibration before measurement|Calibration-before-measurement]]
+- [[Integer logical time|Integer-logical-time]]
+- [[JSON scientific interchange|JSON-scientific-interchange]]
