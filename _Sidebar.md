@@ -6,6 +6,7 @@
 - [[System Architecture]]
 - [[Domain Model]]
 - [[Measurement Core]]
+- [[Protocol Engine]]
 - [[Storage Monad]]
 - [[Ingestion and Data Sources]]
 - [[JSON Interop]]

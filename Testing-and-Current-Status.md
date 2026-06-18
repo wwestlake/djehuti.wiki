@@ -20,7 +20,7 @@ The test project uses xUnit.
 dotnet test Djehuti.sln
 ```
 
-At the time this page was updated, the suite covered 20 tests.
+At the time this page was updated, the suite covered 33 tests.
 
 ## Covered Areas
 
@@ -48,8 +48,21 @@ Tests cover:
 Tests cover:
 
 - Window Inequality infeasibility
+- calibration-record construction from observed samples
+- local-measurement allow/refuse decisions
+- observable-vector construction
 - effective mass as a marginal estimate
+- typed marginal estimates without string metadata dependence
+- forked replication planning
+- shock planning refusal when calibration is missing
+- marginal-only forked replication aggregation
+- minimal token-edit shock construction
+- provider-agnostic shock execution with fake executor
+- shock execution refusal short-circuit
+- refusal-aware energy computation
 - dissipation violation detection
+- Delta Psi comparison across shared observable components
+- structured report items preserving refused measurements
 
 ### Storage
 
@@ -100,6 +113,9 @@ Implemented:
 - xUnit tests
 - HTTP API for health, dataset catalog, dataset loading, and analysis
 - React dashboard with dataset loading, metric timelines, feature finder, and 3D geometry modes
+- protocol helpers for calibration, observable vectors, typed marginals, Delta Psi, and structured reports
+- forked replication planner and result aggregator
+- provider-agnostic prompt execution ports and minimal token-edit shock builder
 
 ## Known Technical Debt
 
