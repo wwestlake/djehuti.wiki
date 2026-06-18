@@ -1,5 +1,8 @@
 # Djehuti
 
+[![Djehuti DOI](https://zenodo.org/badge/1270368145.svg)](https://zenodo.org/badge/latestdoi/1270368145)
+[![ISD Framework DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20690590.svg)](https://doi.org/10.5281/zenodo.20690590)
+
 **Djehuti** is a measurement instrument for studying large language model behavior from the outside.
 
 It is not an LLM framework, agent framework, prompt library, benchmark harness, or model wrapper. It is a protocol-oriented system for recording prompt-response trajectories, applying controlled perturbations, and computing observable quantities defined by the Information Space Dynamics (ISD) framework.
@@ -8,6 +11,8 @@ Primary references:
 
 - ISD framework: [https://doi.org/10.5281/zenodo.20690590](https://doi.org/10.5281/zenodo.20690590)
 - Djehuti application: [https://doi.org/10.5281/zenodo.20739449](https://doi.org/10.5281/zenodo.20739449)
+
+The Djehuti badge above uses Zenodo's GitHub repository badge and resolves to the latest DOI for this repository. The ISD framework badge points to the framework DOI directly.
 
 The central constraint is simple and strict:
 
