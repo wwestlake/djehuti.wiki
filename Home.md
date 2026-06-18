@@ -4,6 +4,10 @@
 
 It is not an LLM framework, agent framework, prompt library, benchmark harness, or model wrapper. It is a protocol-oriented system for recording prompt-response trajectories, applying controlled perturbations, and computing observable quantities defined by the Information Space Dynamics (ISD) framework.
 
+Primary ISD reference:
+
+[https://doi.org/10.5281/zenodo.20690590](https://doi.org/10.5281/zenodo.20690590)
+
 The central constraint is simple and strict:
 
 > Djehuti only measures what can be observed through external interaction with a model.
@@ -429,6 +433,8 @@ Djehuti is in early implementation.
 Implemented so far:
 
 - .NET solution and F# core library
+- .NET API for dataset catalog, dataset loading, and analysis
+- React/Vite dashboard for interactive analysis
 - spec-native domain model
 - typed prompt/response comparison primitives
 - text decomposition utilities
@@ -441,6 +447,8 @@ Implemented so far:
 - storage monad and in-memory storage adapter
 - provider-neutral ingestion events and data-source boundary
 - JSON reader/writer for scientific interchange
+- local data library with manifest-driven dataset selection
+- metric timelines, feature finder, and 3D phase-space visualizations
 - initial xUnit test suite
 
 Known near-term work:
@@ -458,12 +466,22 @@ Known near-term work:
 
 The wiki is organized around the working parts of the system:
 
+- [[Application Overview]]
+- [[Dashboard Tutorial]]
 - [[System Architecture]]
 - [[Domain Model]]
 - [[Measurement Core]]
 - [[Storage Monad]]
 - [[Ingestion and Data Sources]]
 - [[JSON Interop]]
+- [[Backend API]]
+- [[Dashboard Overview]]
+- [[Data Library]]
+- [[Metric Visualizations]]
+- [[Feature Finder]]
+- [[3D Phase Space|3D-Phase-Space]]
+- [[Deformation Geometry]]
+- [[Troubleshooting]]
 - [[Testing and Current Status]]
 
 ## Philosophy

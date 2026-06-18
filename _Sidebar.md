@@ -1,12 +1,17 @@
 # Djehuti Wiki
 
 - [[Home]]
+- [[Application Overview]]
+- [[Dashboard Tutorial]]
 - [[System Architecture]]
 - [[Domain Model]]
 - [[Measurement Core]]
 - [[Storage Monad]]
 - [[Ingestion and Data Sources]]
 - [[JSON Interop]]
+- [[Backend API]]
+- [[Dashboard Overview]]
+- [[Data Library]]
 - [[Testing and Current Status]]
 
 ## Working Parts
@@ -17,6 +22,14 @@
 - [[Storage.fs|Storage-fs]]
 - [[Ingestion.fs|Ingestion-fs]]
 - [[JsonInterop.fs|JsonInterop-fs]]
+
+## App Views
+
+- [[Metric Visualizations]]
+- [[Feature Finder]]
+- [[3D Phase Space|3D-Phase-Space]]
+- [[Deformation Geometry]]
+- [[Troubleshooting]]
 
 ## Protocol Themes
 

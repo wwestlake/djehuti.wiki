@@ -20,7 +20,7 @@ The test project uses xUnit.
 dotnet test Djehuti.sln
 ```
 
-At the time this page was written, the suite covered 19 tests.
+At the time this page was updated, the suite covered 20 tests.
 
 ## Covered Areas
 
@@ -81,6 +81,7 @@ Tests cover:
 - interaction parsing
 - JSON-backed data source ingestion
 - JSON writer round trip
+- dashboard-facing dataset analysis path
 
 ## Current Working Parts
 
@@ -97,6 +98,8 @@ Implemented:
 - JSON reader/writer
 - JSON-backed data source
 - xUnit tests
+- HTTP API for health, dataset catalog, dataset loading, and analysis
+- React dashboard with dataset loading, metric timelines, feature finder, and 3D geometry modes
 
 ## Known Technical Debt
 
