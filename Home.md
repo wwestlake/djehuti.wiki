@@ -44,6 +44,22 @@ Djehuti asks a different kind of question:
 
 The system is designed around the ISD view that prompt-response sequences can be treated as trajectories through an empirical information space. Djehuti is the instrument that records those trajectories and computes carefully labeled observables over them.
 
+## Current Dashboard
+
+The current application includes a React/Vite dashboard for loading prompt-response datasets, running analysis, and inspecting the resulting trajectory.
+
+The 3D phase-space view maps integer logical time, prompt-response alignment, and velocity into an interactive geometry. The Deform mode shows how the conversation bends an interpolated measurement surface.
+
+![Djehuti dashboard deformation phase-space view](images/dashboard-deformation-phase-space.png)
+
+Metric timelines show how major observables evolve over the run.
+
+![Djehuti dashboard metric timelines](images/dashboard-metric-timelines.png)
+
+The Feature Finder marks notable turns by severity and links each detection back to the turn inspector.
+
+![Djehuti dashboard feature finder](images/dashboard-feature-finder.png)
+
 ## Core Principle: Pure Observability
 
 Djehuti's most important design rule is **Pure Observability**.
