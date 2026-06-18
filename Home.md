@@ -4,9 +4,10 @@
 
 It is not an LLM framework, agent framework, prompt library, benchmark harness, or model wrapper. It is a protocol-oriented system for recording prompt-response trajectories, applying controlled perturbations, and computing observable quantities defined by the Information Space Dynamics (ISD) framework.
 
-Primary ISD reference:
+Primary references:
 
-[https://doi.org/10.5281/zenodo.20690590](https://doi.org/10.5281/zenodo.20690590)
+- ISD framework: [https://doi.org/10.5281/zenodo.20690590](https://doi.org/10.5281/zenodo.20690590)
+- Djehuti application: [https://doi.org/10.5281/zenodo.20739449](https://doi.org/10.5281/zenodo.20739449)
 
 The central constraint is simple and strict:
 
