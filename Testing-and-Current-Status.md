@@ -20,7 +20,7 @@ The test project uses xUnit.
 dotnet test Djehuti.sln
 ```
 
-At the time this page was updated, the suite covered 33 tests.
+At the time this page was updated, the suite covered 48 tests.
 
 ## Covered Areas
 
@@ -59,6 +59,19 @@ Tests cover:
 - minimal token-edit shock construction
 - provider-agnostic shock execution with fake executor
 - shock execution refusal short-circuit
+- full forked replication runner through fake provider ports
+- execution warning preservation for natural failures and shock refusals
+- discrete curvature for straight and bent observable trajectories
+- curvature refusal for missing shared coordinates
+- Hermite interpolation endpoint behavior
+- zeta4 diagnostic norm and refusal behavior
+- formal Identity 1/2/3 diagnostic scaffolding
+- formal identity refusal behavior for missing coordinates
+- measured torsional resistance from escape-threshold observations
+- refusal behavior for invalid torsional resistance values
+- hypothesis-marked qualitative torsional resistance estimates
+- attractor-approach detection from stability-margin and torsional-accumulation thresholds
+- no-event behavior when attractor thresholds do not pass
 - refusal-aware energy computation
 - dissipation violation detection
 - Delta Psi comparison across shared observable components
@@ -116,6 +129,13 @@ Implemented:
 - protocol helpers for calibration, observable vectors, typed marginals, Delta Psi, and structured reports
 - forked replication planner and result aggregator
 - provider-agnostic prompt execution ports and minimal token-edit shock builder
+- full forked replication runner from plan to executable results
+- trajectory geometry helpers for curvature and Hermite interpolation
+- zeta4 and formal identity diagnostic scaffolding
+- measured and estimated torsional resistance helpers
+- attractor-approach diagnostic event detection
+- API export of detected attractor events from `/api/analyze`
+- dashboard feature-finder markers for exported attractor events
 
 ## Known Technical Debt
 
@@ -123,7 +143,7 @@ The following items have been identified during review:
 
 - `checkWindowFeasibility` should require raw epsilon and delta calibration estimates, not only derived lambda bounds.
 - `marginalEstimate` should not depend on string metadata for natural velocity.
-- `computeEnergy` should refuse or return an error when any input `MeasuredValue` is refused or NaN.
+- Derived protocol calculations should consistently apply the same refusal-aware behavior now used by `computeEnergy`.
 - `StateTransition` comparisons should either be implemented with turn resolution or removed from the public comparison union.
 - JSON parsing currently throws exceptions for malformed required fields; later versions may convert these to `DjehutiError`.
 - JSON metadata is currently stringified for arbitrary metadata objects; constants preserve richer JSON values.
@@ -138,7 +158,9 @@ Recommended next work:
 4. Add schema documentation and example files.
 5. Add a simple CLI import command.
 6. Add structured report export.
-7. Add provider adapter interfaces outside the core.
+7. Add persistent database-backed attractor-event storage.
+8. Add dedicated attractor-event dashboard review surfaces.
+9. Add provider adapter interfaces outside the core.
 
 ## Status Summary
 
@@ -151,5 +173,9 @@ The current system can:
 - compute basic text metrics
 - compute early measurement primitives
 - preserve measurement basis and assumptions
+- represent measured and hypothesis-dependent torsional resistance
+- detect first-pass attractor-approach signatures
+- export attractor diagnostics through API analysis JSON
+- surface attractor diagnostics in the dashboard feature finder
 
-It is not yet a full measurement protocol runner. The foundation is in place; the next phase is protocol orchestration.
+It is now a small pure-core protocol runner with deterministic provider ports. The next phase is persistence, export, and real provider adapters outside the core.

@@ -461,6 +461,11 @@ Implemented so far:
 - Window Inequality feasibility check
 - marginal estimate shape
 - energy and dissipation check primitives
+- forked replication planning, execution ports, and marginal aggregation
+- trajectory geometry, zeta4, and formal identity diagnostics
+- measured and estimated torsional resistance helpers
+- first-pass attractor-approach diagnostic events
+- API export and feature-finder display for attractor-approach events
 - storage monad and in-memory storage adapter
 - provider-neutral ingestion events and data-source boundary
 - JSON reader/writer for scientific interchange
@@ -472,11 +477,12 @@ Known near-term work:
 
 - strengthen calibration precondition checks
 - remove metadata-string dependence from marginal natural velocity estimation
-- prevent refused or `NaN` measurements from flowing into energy calculations
+- broaden refusal-aware behavior across all derived protocol calculations
 - resolve or redesign state-transition comparisons
-- add protocol orchestration for forked replication batches
 - add provider adapter interfaces
 - add structured report export
+- add persistent database-backed attractor-event storage
+- add dedicated attractor-event dashboard review surfaces
 - expand tests around invalid measurement states
 
 ## Wiki Contents

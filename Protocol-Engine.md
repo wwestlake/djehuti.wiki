@@ -147,18 +147,109 @@ The result is one of:
 
 Refused shock plans short-circuit before builder or executor calls, preserving the calibration-before-measurement rule.
 
+### Full Forked Replication Runner
+
+Djehuti can now run a complete `ForkedReplicationPlan` through provider-agnostic ports.
+
+The runner executes:
+
+- natural continuation plans
+- shock trial plans
+
+It returns:
+
+- successful natural observations
+- successful shock observations
+- natural failures
+- shock refusals
+- shock failures
+- warnings
+
+The successful observations feed directly into forked replication aggregation.
+
+This completes the current pure-core loop:
+
+```text
+plan -> execute through ports -> collect results -> aggregate marginals
+```
+
+### Trajectory Geometry
+
+Djehuti now has an observable-space trajectory geometry layer.
+
+Implemented pieces:
+
+- `TrajectoryPoint`
+- discrete curvature over three consecutive points
+- refusal behavior for missing or unusable shared coordinates
+- `HermiteSegment`
+- cubic Hermite interpolation over shared measured coordinates
+
+Curvature is currently computed as a discrete geometric approximation over shared observable coordinates and is explicitly tagged with the isotropic embedding curvature approximation.
+
+Hermite interpolation is treated as a contour-style diagnostic approximation. It preserves the assumption flag rather than presenting interpolated states as directly observed turns.
+
+### Zeta4 And Formal Identities
+
+Djehuti now has first-pass formal diagnostic scaffolding for:
+
+- `zeta4`
+- Identity 1 stability criterion
+- Identity 2 cumulative leakage functional
+- Identity 3 torsional accumulation
+
+`zeta4` is currently computed as a four-component diagnostic norm over:
+
+- `alpha`
+- `beta`
+- `gamma`
+- `delta`
+
+The formal identities are deliberately marked hypothesis-dependent. They preserve the coupling-hypothesis flags from the ISD framework rather than presenting the diagnostics as empirically validated laws.
+
+Current diagnostic definitions:
+
+- Identity 1: stability margin `alpha - v`
+- Identity 2: cumulative leakage `sum(abs(delta))`
+- Identity 3: torsional accumulation `sum(abs(tau))`, with `kappa` fallback while measured `tau` is not yet available
+
+Missing or refused inputs produce refused measured values.
+
+### Torsional Resistance And Attractor Events
+
+Djehuti now has first-pass helpers for representing torsional resistance `tau`.
+
+The core distinguishes three cases:
+
+- measured escape-threshold tau
+- qualitative tau estimate
+- architecturally inherited tau estimate
+
+A measured escape-threshold value is recorded as a direct observation when the escape threshold is positive and finite. Qualitative and architectural estimates are allowed, but they are marked hypothesis-dependent and carry explicit assumption flags. Invalid values are refused rather than coerced into ordinary measurements.
+
+The protocol layer can also detect an attractor-approach signature from already-computed trajectory points. The diagnostic currently checks:
+
+- Identity 1 stability margin below a configured maximum
+- Identity 3 torsional accumulation above a configured minimum
+
+When both thresholds pass, Djehuti emits an `AttractorEvent` with qualitative torsional-resistance status. This is intentionally not treated as proof of a latent basin. It is a reproducible external-behavior signature that can be stored, reviewed, and compared across runs.
+
+The API analysis path now exports detected attractor events in `/api/analyze`. During analysis, Djehuti builds interior trajectory points with curvature-backed `kappa` coordinates, applies the attractor detector over local windows, saves the resulting events through the attractor-event storage port, and returns them in the response JSON.
+
+The dashboard consumes those exported events as high-severity feature-finder markers. Each marker carries the event description, torsional-resistance value when available, torsional-resistance basis, and torsional-resistance kind.
+
 ## Still Remaining
 
 The following are not complete yet:
 
 - concrete provider adapters for actually administering shocks
 - richer minimal token-edit shock search over provider tokenizers
-- persistent execution orchestration for forked replication batches
-- full `kappa`, `tau`, and `zeta4` computation
-- formal identities 1, 2, and 3
-- cubic Hermite interpolation and contour diagnostics
-- attractor event detection
+- persistent execution orchestration and resumable run state
+- production-grade `kappa`, `tau`, and `zeta4` computation
+- empirically calibrated formal identity definitions
 - persistent database-backed storage
+- persistent database-backed attractor event storage
+- dedicated attractor-event dashboard review surfaces
 - full structured export files
 
 The important shift is that the core now has a safer protocol substrate. The remaining work can build on explicit calibration, refusal, marginal, and report semantics.
