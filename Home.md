@@ -1,9 +1,9 @@
-# Djehuti
+# Djehuti Cyberscope AI+
 
 [![Djehuti DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20739448-blue)](https://doi.org/10.5281/zenodo.20739448)
 [![ISD Framework DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20690590-blue)](https://doi.org/10.5281/zenodo.20690590)
 
-**Djehuti** is a measurement instrument for studying large language model behavior from the outside.
+**Djehuti Cyberscope AI+** is a measurement workbench for studying large language model behavior from the outside.
 
 It is not an LLM framework, agent framework, prompt library, benchmark harness, or model wrapper. It is a protocol-oriented system for recording prompt-response trajectories, applying controlled perturbations, and computing observable quantities defined by the Information Space Dynamics (ISD) framework.
 
@@ -46,6 +46,8 @@ The system is designed around the ISD view that prompt-response sequences can be
 ## Current Dashboard
 
 The current application includes a React/Vite dashboard for loading prompt-response datasets, running analysis, and inspecting the resulting trajectory.
+
+The dashboard also includes **Live Lab**, a client-side provider experiment surface. Live Lab lets an experimenter enter a provider API key in the browser, start a vanilla chat with no Djehuti system context, and let Djehuti collect each completed prompt-response turn. The provider key stays in browser state; only the captured prompt-response transcript is sent to the Djehuti API for measurement.
 
 The 3D phase-space view maps integer logical time, prompt-response alignment, and velocity into an interactive geometry. The Deform mode shows how the conversation bends an interpolated measurement surface.
 
@@ -128,6 +130,7 @@ It records:
 
 Sampling strategy is explicit:
 
+- `Seed`
 - `Natural`
 - `Shock`
 - `InterleavedWithHistory`
@@ -404,6 +407,15 @@ Djehuti should work with any model that can be driven through prompt-response in
 
 Provider integrations should live outside the core measurement model. A provider adapter may know how to call OpenAI, Anthropic, a local model, or another inference endpoint, but the domain model should only care about the recorded external result.
 
+Djehuti now distinguishes two AI connection roles:
+
+- protocol execution connections that produce prompt-response observations
+- embedded analyst connections that help interpret app-visible analysis data
+
+The embedded analyst is framework-grounded. It receives turns, observable vectors, reports, warnings, constants, and attractor events from the app, then answers in Djehuti/ISD vocabulary without claiming access to hidden model internals.
+
+The analyst is initialized through a versioned Djehuti Cyberscope AI+ profile. That profile supplies strict analytic behavior instructions, a compact form of the ISD/Djehuti math, theory rationale for pure observability and calibration, and response rules for evidence labels, refused measurements, and hypothesis-dependent quantities.
+
 The intended boundary is:
 
 ```text
@@ -460,10 +472,17 @@ Implemented so far:
 - marginal estimate shape
 - energy and dissipation check primitives
 - forked replication planning, execution ports, and marginal aggregation
+- MLMCE session, participant-turn, moderator-event, and interferometer-batch model
 - trajectory geometry, zeta4, and formal identity diagnostics
 - measured and estimated torsional resistance helpers
 - first-pass attractor-approach diagnostic events
 - API export and feature-finder display for attractor-approach events
+- provider-neutral AI connection abstraction
+- embedded Djehuti analyst boundary grounded in ISD and app analysis context
+- versioned embedded analyst initialization profile with compact formalism and theory rationale
+- backend OpenAI Responses adapter for the embedded analyst
+- dashboard Analyst AI panel for asking framework-grounded questions about the current run
+- dashboard Live Lab for client-side vanilla provider chats, incremental turn capture, and warning logs
 - storage monad and in-memory storage adapter
 - provider-neutral ingestion events and data-source boundary
 - JSON reader/writer for scientific interchange
@@ -477,7 +496,9 @@ Known near-term work:
 - remove metadata-string dependence from marginal natural velocity estimation
 - broaden refusal-aware behavior across all derived protocol calculations
 - resolve or redesign state-transition comparisons
-- add provider adapter interfaces
+- add additional AI provider adapters outside the core
+- add persistent analyst conversations and richer analyst permission controls
+- add more live-provider protocols and browser-compatible connection options
 - add structured report export
 - add persistent database-backed attractor-event storage
 - add dedicated attractor-event dashboard review surfaces
@@ -493,6 +514,7 @@ The wiki is organized around the working parts of the system:
 - [[Domain Model]]
 - [[Measurement Core]]
 - [[Protocol Engine]]
+- [[AI Connections]]
 - [[Storage Monad]]
 - [[Ingestion and Data Sources]]
 - [[JSON Interop]]

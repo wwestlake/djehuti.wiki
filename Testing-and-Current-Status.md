@@ -20,7 +20,7 @@ The test project uses xUnit.
 dotnet test Djehuti.sln
 ```
 
-At the time this page was updated, the suite covered 48 tests.
+At the time this page was updated, the suite covered 54 tests.
 
 ## Covered Areas
 
@@ -109,6 +109,24 @@ Tests cover:
 - JSON writer round trip
 - dashboard-facing dataset analysis path
 
+### AI Connections
+
+Tests cover:
+
+- embedded analyst prompt construction with framework grounding
+- versioned analyst initialization with compact formalism and theory rationale
+- custom analyst initialization profiles
+- app analysis context packaging for AI requests
+- propagation of AI connection errors
+
+### MLMCE
+
+Tests cover:
+
+- clean seed participant turns
+- moderator event trigger context, thresholds, and shock prompt preservation
+- interferometer pairwise `Delta Psi` matrix construction with divergence flags
+
 ## Current Working Parts
 
 Implemented:
@@ -128,6 +146,8 @@ Implemented:
 - React dashboard with dataset loading, metric timelines, feature finder, and 3D geometry modes
 - protocol helpers for calibration, observable vectors, typed marginals, Delta Psi, and structured reports
 - forked replication planner and result aggregator
+- MLMCE session, participant-turn, moderator-event, and interferometer-batch model
+- first-class `Seed` sampling strategy
 - provider-agnostic prompt execution ports and minimal token-edit shock builder
 - full forked replication runner from plan to executable results
 - trajectory geometry helpers for curvature and Hermite interpolation
@@ -136,6 +156,14 @@ Implemented:
 - attractor-approach diagnostic event detection
 - API export of detected attractor events from `/api/analyze`
 - dashboard feature-finder markers for exported attractor events
+- provider-neutral AI connection abstraction
+- embedded Djehuti analyst boundary grounded in ISD and app analysis context
+- versioned embedded analyst initialization profile for strict analytic behavior, compact formalism, theory rationale, and answer discipline
+- backend OpenAI Responses API adapter for the embedded analyst
+- `/api/analyst/ask` endpoint
+- dashboard Analyst AI panel for current-run questions, answers, and evidence items
+- dashboard Live Lab for client-side vanilla provider chats, prompt-response capture, incremental analysis, and warning logs
+- dashboard MLMCE configuration editor for participants, moderator, turn mode, session kind, seed prompt, thresholds, and config preview
 
 ## Known Technical Debt
 
@@ -160,7 +188,9 @@ Recommended next work:
 6. Add structured report export.
 7. Add persistent database-backed attractor-event storage.
 8. Add dedicated attractor-event dashboard review surfaces.
-9. Add provider adapter interfaces outside the core.
+9. Add additional AI provider adapters outside the core.
+10. Add persistent analyst conversations and richer analyst permission controls.
+11. Add more live-provider protocols and browser-compatible connection options.
 
 ## Status Summary
 
@@ -173,9 +203,16 @@ The current system can:
 - compute basic text metrics
 - compute early measurement primitives
 - preserve measurement basis and assumptions
+- represent Multi-LLM Moderated Conversation Engine session configuration, participant turns, moderator events, and interferometer batches
 - represent measured and hypothesis-dependent torsional resistance
 - detect first-pass attractor-approach signatures
 - export attractor diagnostics through API analysis JSON
 - surface attractor diagnostics in the dashboard feature finder
+- build framework-grounded AI analyst requests over app-visible analysis context
+- initialize the embedded analyst with Djehuti Cyberscope AI+ behavior instructions and compact ISD formalism
+- call the embedded analyst through a backend-only OpenAI Responses adapter
+- ask the embedded analyst from the dashboard tools panel and display evidence items
+- run a client-side vanilla provider chat in Live Lab and analyze each completed turn as prompt-response data
+- configure MLMCE session inputs in the dashboard before protocol execution is wired
 
-It is now a small pure-core protocol runner with deterministic provider ports. The next phase is persistence, export, and real provider adapters outside the core.
+It is now a small pure-core protocol runner with deterministic provider and AI connection ports, plus a backend OpenAI adapter, versioned initialization profile, basic dashboard panel for the embedded analyst, a client-side Live Lab for vanilla provider experiments, and an MLMCE configuration surface. The next phase is protocol execution, persistence, export, additional provider adapters, and richer analyst/live-lab controls.

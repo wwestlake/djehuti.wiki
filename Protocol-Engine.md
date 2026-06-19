@@ -116,10 +116,14 @@ Djehuti now defines provider-agnostic execution boundaries:
 
 - `IPromptExecutor`
 - `IShockPromptBuilder`
+- `IAiConnection`
+- `IDjehutiAnalyst`
 
-These ports let protocol code describe and execute prompt submissions without depending on a specific provider, model host, or API.
+These ports let protocol code describe and execute prompt submissions and analyst requests without depending on a specific provider, model host, or API.
 
-No real provider adapter is implemented in the core. Tests use fake executors so the protocol boundary remains deterministic.
+No real provider adapter is implemented in the core. Tests use fake executors and fake AI connections so the protocol boundary remains deterministic. The API layer now includes a backend OpenAI Responses adapter for the embedded analyst.
+
+The embedded Djehuti analyst uses the AI connection boundary differently from shock execution. It receives recorded app analysis context and a framework-grounded system prompt so it can help interpret measurements without claiming access to hidden model internals.
 
 ### Minimal Token-Edit Shock Construction
 
@@ -250,6 +254,8 @@ The following are not complete yet:
 - persistent database-backed storage
 - persistent database-backed attractor event storage
 - dedicated attractor-event dashboard review surfaces
+- additional AI provider adapters for the embedded analyst
+- dashboard chat UI for the embedded analyst
 - full structured export files
 
 The important shift is that the core now has a safer protocol substrate. The remaining work can build on explicit calibration, refusal, marginal, and report semantics.

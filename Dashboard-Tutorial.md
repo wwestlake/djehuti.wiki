@@ -44,6 +44,8 @@ http://127.0.0.1:5173/
 
 ## 3. Load A Dataset
 
+Open **Analyze** from the left menu.
+
 Use the dataset selector in the top bar.
 
 Then click:
@@ -143,3 +145,30 @@ Check these first:
 - Are prompt and response fields present?
 
 See [[Troubleshooting]] for common problems.
+
+## 11. Use Live Lab
+
+Open **Live Lab** from the left menu.
+
+Enter a provider key, model, and endpoint. The key remains in browser state and is not sent to the Djehuti backend.
+
+Send a prompt to begin a vanilla provider conversation. After each response, Djehuti converts the captured prompt-response pair into dataset JSON, analyzes the run, and updates warning logs.
+
+If the provider blocks browser-origin requests, Live Lab will show a provider connectivity error. In that case, the security boundary still holds: the experiment key did not go to the Djehuti server.
+
+## 12. Review MLMCE
+
+Open **MLMCE** from the left menu.
+
+The current page is the configuration editor for the Multi-LLM Moderated Conversation Engine.
+
+You can edit:
+
+- participant ids, role labels, and model ids
+- moderator model and profile version
+- turn mode
+- session kind
+- seed prompt
+- intervention thresholds
+
+The session preview shows the structured configuration shape that will feed the protocol planner. The typed core model and UI configuration are in place now; executable session orchestration is the next implementation slice.

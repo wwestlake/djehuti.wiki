@@ -9,6 +9,7 @@ Djehuti.Core
   Domain.fs
   TextAnalysis.fs
   Measurement.fs
+  MLMCE.fs
   Storage.fs
   Ingestion.fs
   JsonInterop.fs
@@ -70,6 +71,21 @@ These are useful primitives, but they are not the entire measurement protocol.
 - dissipation checks
 
 This layer is where measurement validity starts becoming explicit.
+
+### MLMCE
+
+`MLMCE.fs` defines the first core model for the Multi-LLM Moderated Conversation Engine.
+
+It adds protocol entities without changing the base turn and session records:
+
+- participants with model identifiers and role labels
+- sequential, prompted, and broadcast turn-taking modes
+- `MLMCESession` configuration with seed prompt and intervention thresholds
+- `ParticipantTurn` records that identify who generated a response and which participant supplied the prompt context
+- `ModeratorEvent` records for interventions, trigger conditions, shock prompts, thresholds, and observable-vector context
+- `InterferometerBatch` records with pairwise `Delta Psi` matrix entries and divergence flags
+
+This layer is still pure and provider-agnostic. Runtime execution will sit above it and use the existing AI/provider connection boundaries.
 
 ### Storage
 

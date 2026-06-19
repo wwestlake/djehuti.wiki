@@ -2,7 +2,7 @@
 
 `Djehuti.Api` is the HTTP surface used by the dashboard.
 
-It is intentionally small. The API does not run model calls or manage provider credentials. It reads local datasets, invokes the F# core, and returns analysis results.
+It is intentionally small. Most endpoints read local datasets, invoke the F# core, and return analysis results. The embedded analyst endpoint can call OpenAI from the backend when `OPENAI_API_KEY` is configured.
 
 ## Default Address
 
@@ -75,7 +75,38 @@ The response includes:
 - `turns`
 - `velocities`
 - `constants`
+- `reports`
+- `attractorEvents`
 - `warnings`
+
+### POST /api/analyst/ask
+
+Asks the embedded Djehuti analyst to interpret a dataset.
+
+The request body is:
+
+```json
+{
+  "datasetJson": "{...raw dataset JSON...}",
+  "question": "Where does this conversation start to drift?",
+  "model": "",
+  "temperature": 0.1,
+  "maxOutputTokens": 900
+}
+```
+
+The backend rebuilds the Djehuti analysis context, packages turns, observable vectors, reports, constants, warnings, and attractor events as evidence, and sends that context through the configured AI connection.
+
+Configuration:
+
+```text
+OPENAI_API_KEY=...
+DJEHUTI_ANALYST_MODEL=gpt-4.1
+```
+
+`DJEHUTI_ANALYST_MODEL` is optional. If it is not set, the API uses `gpt-4.1`.
+
+The API key is read only by the backend. It must not be placed in the React dashboard or committed to the repository.
 
 ## Analysis Output
 
@@ -103,10 +134,11 @@ The API is allowed to orchestrate:
 - ingestion
 - measurement calculation
 - DTO shaping
+- backend-only analyst AI calls
 
 It should not become:
 
-- a provider adapter
+- a place for frontend-visible API keys
 - a database-specific protocol layer
 - a place for hidden measurement assumptions
 - a place where speculative interpretation is relabeled as observation

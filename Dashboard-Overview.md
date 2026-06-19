@@ -18,11 +18,21 @@ Vite proxies API calls from `/api` to:
 http://localhost:5087
 ```
 
-## Main Areas
+## Top-Level Modes
+
+The dashboard is organized into product-level modes:
+
+- **Analyze**: replay datasets, run `/api/analyze`, inspect metrics, timelines, feature finder, 3D geometry, JSON, and the embedded Analyst AI panel.
+- **Live Lab**: run a vanilla client-side provider chat, capture prompt-response turns, analyze each completed turn, and log warning conditions.
+- **MLMCE**: configure Multi-LLM Moderated Conversation Engine sessions, participants, moderator behavior, turn-taking protocols, thresholds, and interferometer runs.
+- **Reports**: collect analysis artifacts, analyst notes, warning logs, and future exports.
+- **Settings**: local dashboard defaults such as live model and endpoint. Provider experiment keys are intentionally not persisted.
+
+## Analyze Areas
 
 ### Top Bar
 
-The top bar contains:
+In **Analyze**, the top bar contains:
 
 - the hamburger navigation menu
 - dataset selector
@@ -96,6 +106,41 @@ The inspector shows the selected turn's prompt, response, and key metrics.
 ### Visualization Map
 
 The visualization map lists planned or active visualization concepts. It acts as a lightweight roadmap for future analytical views.
+
+### Analyst AI
+
+The right-side tool panel contains the embedded analyst. It sends the current analyzed run to the backend analyst endpoint, renders Markdown responses, and shows the evidence labels supplied to the model.
+
+## Live Lab
+
+Live Lab is a client-side experiment surface.
+
+It lets the experimenter:
+
+- enter a provider key in browser state
+- choose a model and endpoint
+- start a vanilla conversation with no Djehuti system context
+- collect each prompt-response turn
+- analyze the captured transcript through Djehuti after each response
+- log warning conditions as the run evolves
+
+Only the captured prompt-response transcript goes to the Djehuti backend. The experiment provider key is not sent to the Djehuti API.
+
+## MLMCE
+
+The MLMCE workspace configures multi-model moderated sessions.
+
+It currently includes editors for:
+
+- participant ids, role labels, and model ids
+- moderator model and Djehuti analyst profile version
+- sequential, prompted, and broadcast turn modes
+- sequential dialogue and forked interferometer session kinds
+- seed prompt
+- intervention thresholds
+- structured session preview JSON
+
+The typed core model and UI configuration are in place. Protocol execution controls will land here next.
 
 ## Dashboard Philosophy
 
