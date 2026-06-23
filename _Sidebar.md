@@ -14,6 +14,7 @@
 - [[Backend API]]
 - [[Dashboard Overview]]
 - [[Data Library]]
+- [[Dataset Management Subsystem]]
 - [[Testing and Current Status]]
 
 ## Working Parts
