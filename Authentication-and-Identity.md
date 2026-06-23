@@ -38,26 +38,21 @@ It does **not** cover:
 
 ## 3. Authentication Mechanism
 
-**Provider:** Firebase Authentication
-**Method:** Phone number + SMS one-time passcode (OTP)
-**Bot protection:** Firebase invisible reCAPTCHA v2
+**Methods:**
+1. Email + password (bcrypt or Argon2 hash stored in database)
+2. OAuth via Google
+3. OAuth via GitHub
 
-### Why phone-only
+**Session:** JWT stored in `HttpOnly` secure cookie; can be sent with `SameSite=Lax`
 
-- Strong identity anchor (one number, one human in most cases)
-- No password storage burden
-- No email-deliverability problems
-- Matches the established pattern in [KwestKarz-Maintenance](https://github.com/wwestlake/KwestKarz-Maintenance) — same Firebase project conventions, same backend exchange flow, reusable code
+**Bot protection on signup:** hCaptcha (required on the `/register` form)
 
-### Reference implementation
+### Why this approach
 
-The KwestKarz-Maintenance repo holds the canonical patterns. Files to mirror:
-
-- `src/react/src/firebase.ts` — Firebase app init from `VITE_FIREBASE_*` env vars
-- `src/react/src/AuthContext.tsx` — React context, state machine, Firebase ID token exchange
-- `src/react/src/components/LoginScreen.tsx` — phone → OTP two-step flow with invisible reCAPTCHA
-
-Djehuti's implementation will adapt these (not copy verbatim) because Djehuti's auth flow is **optional**, not gating.
+- **Email + password:** straightforward, no third-party dependencies for the core login path
+- **OAuth:** convenience for users with existing Google or GitHub accounts; reduces password fatigue
+- **No Firebase:** eliminates one more SaaS dependency; full control over user data and credentials in our PostgreSQL instance
+- **JWT in HttpOnly cookie:** stateless backend, immune to XSS cookie theft (browser cannot access), works across subdomains and separate frontends
 
 ---
 
@@ -69,14 +64,16 @@ A React context provider wraps each app that participates in auth. The hook retu
 
 ```ts
 type AuthState =
-  | { kind: 'anonymous' }                                   // no Firebase user
-  | { kind: 'loading' }                                     // Firebase resolving session
-  | { kind: 'pending';   firebaseUser; profile }            // signed in, profile not yet complete
-  | { kind: 'suspended'; firebaseUser; profile }            // signed in, account blocked
-  | { kind: 'active';    firebaseUser; profile }            // signed in, normal use
+  | { kind: 'anonymous' }                                   // no user logged in
+  | { kind: 'loading' }                                     // checking session on load
+  | { kind: 'pending';   user }                             // logged in, profile incomplete
+  | { kind: 'suspended'; user }                             // logged in, account blocked
+  | { kind: 'active';    user }                             // logged in, normal use
 ```
 
 `anonymous` is the default state on every page load. The dashboard renders fully in `anonymous`. The social app renders the feed in `anonymous` but disables write actions.
+
+The JWT is read from the cookie automatically on page load; no manual token management needed.
 
 ### Login link (header)
 
@@ -85,41 +82,62 @@ type AuthState =
 - **Pending:** "Complete Profile" callout
 - **Suspended:** "Account Suspended" notice with contact link
 
-### Login flow
+### Login flow (email + password)
 
 1. User clicks "Sign In" → modal opens (not a full-page screen, since auth is optional)
-2. Enter phone number with country code → tap "Send code"
-3. Invisible reCAPTCHA validates the request
-4. Firebase sends SMS
-5. User enters OTP → tap "Verify"
-6. On success, `AuthContext` calls `POST /api/users/me` with the Firebase ID token to register or fetch the backend profile
-7. Modal closes; header updates to show profile menu
+2. Click "Email" tab → enter email + password → tap "Sign In"
+3. On success, JWT cookie is set; `AuthContext` polls for the new session and updates state
+4. Modal closes; header updates to show profile menu
 
-A user who only wants to read does not need to see step 1 at all.
+### OAuth flow (Google or GitHub)
+
+1. User clicks "Google" or "GitHub" button
+2. Browser redirects to `POST /api/auth/google/authorize` or `/api/auth/github/authorize` (backend generates authorization URL)
+3. Backend returns redirect URL; frontend navigates to the provider
+4. Provider redirects back to `https://lagdaemon.com/auth/callback?code=...&state=...`
+5. Frontend calls `POST /api/auth/callback` with the code; backend exchanges it for a JWT
+6. JWT cookie is set, user is logged in
+7. Browser back to homepage; `AuthContext` sees the new session
+
+A user who only wants to read does not need to see any of step 1 at all.
 
 ---
 
 ## 5. Backend Integration
 
-### Token verification
+### JWT verification
 
-Every authenticated request includes:
+Every authenticated request includes the JWT in a cookie (automatic, handled by browser). The F# API extracts it, verifies the signature, and checks expiration. On success, the verified claims include `userId` and `role`.
 
+**Token shape** (claims):
+```json
+{
+  "sub": "user-id-uuid",
+  "email": "user@example.com",
+  "display_name": "Alice",
+  "role": "user",
+  "iat": 1719100000,
+  "exp": 1719103600
+}
 ```
-Authorization: Bearer <Firebase ID token>
-```
 
-The F# API verifies the token via the Firebase Admin SDK (planned `Djehuti.Auth` module). On success, the verified `firebaseUid` is the canonical identity for that request.
+**Lifetime:** 1 hour (short); on expiration, frontend automatically calls `POST /api/auth/refresh` to get a new token without requiring re-login. Refresh tokens (longer-lived) are issued separately and also stored in `HttpOnly` cookies.
 
 ### Endpoints
 
 | Method | Path | Purpose | Auth |
 |---|---|---|---|
-| `POST` | `/api/users/me` | Register-or-fetch the caller's profile; creates a row on first call | required |
-| `GET`  | `/api/users/me` | Fetch the caller's profile | required |
-| `PATCH`| `/api/users/me` | Update editable profile fields | required |
-| `DELETE`| `/api/users/me` | Delete the caller's account and associated profile content | required |
-| `GET`  | `/api/users/{id}` | Public read of a profile (display name, avatar, public bio) | open |
+| `POST` | `/api/auth/register` | Register a new email+password account | open |
+| `POST` | `/api/auth/login` | Exchange email+password for JWT | open |
+| `POST` | `/api/auth/logout` | Invalidate the session (clear token) | required |
+| `POST` | `/api/auth/refresh` | Refresh an expired JWT | required (via refresh token) |
+| `POST` | `/api/auth/google/authorize` | Get authorization URL for Google OAuth | open |
+| `POST` | `/api/auth/github/authorize` | Get authorization URL for GitHub OAuth | open |
+| `POST` | `/api/auth/callback` | Handle OAuth redirect from provider | open |
+| `POST` | `/api/auth/verify-email` | Confirm email address via link | open |
+| `POST` | `/api/auth/password-reset` | Initiate password reset (send email) | open |
+| `POST` | `/api/users/me` | Fetch / update the caller's profile | required |
+| `GET`  | `/api/users/{id}` | Public read of a profile | open |
 
 Social-surface endpoints will be specified in a separate document when that component is scoped.
 
@@ -128,22 +146,21 @@ Social-surface endpoints will be specified in a separate document when that comp
 | Role | Granted to | Capabilities |
 |---|---|---|
 | `anonymous` | implicit, no token | read open surfaces |
-| `user` | any verified phone | post / comment / vote on social; edit own profile |
+| `user` | any registered email or OAuth account | post / comment / vote on social; edit own profile |
 | `admin` | manually promoted in DB | user management, moderation, system actions |
 
-Role is stored on the backend profile row, never derived from the Firebase token. The Firebase token proves *who*; the database row decides *what they can do*.
+Role is stored on the backend profile row, never derived from the JWT token. The JWT token proves *who*; the database row decides *what they can do*.
 
 ---
 
 ## 6. User Profile Data Model
 
-The phone number is the identity anchor. Everything else is optional and editable by the user.
-
 ### Required (set by system)
 
 - `id` — internal UUID
-- `firebase_uid` — from verified token
-- `phone` — from verified token
+- `email` — unique; used as login identifier for email+password accounts
+- `email_verified_at` — timestamp of when email was confirmed; NULL if unverified
+- `password_hash` — bcrypt or Argon2 hash; NULL for OAuth-only accounts
 - `role` — `user` | `admin`
 - `status` — `pending` | `active` | `suspended`
 - `created_at`
@@ -152,112 +169,190 @@ The phone number is the identity anchor. Everything else is optional and editabl
 ### Optional persona fields (user-editable)
 
 - `display_name` — shown in social posts and the header menu
-- `avatar_url` — small image; stored in Firebase Storage or equivalent
+- `avatar_url` — small image; stored in Firebase Storage or on-server media bucket
 - `bio` — short free-form text
 - `pronouns`
 - `location` — free-text only, not validated
 - `external_links` — array of `{label, url}` (e.g. personal site, ORCID, Mastodon)
-- `email_address` — for optional notifications only; not used for auth
 - `notify_by_email` — boolean
 
 ### Privacy and visibility
 
-- `phone` is **never** exposed in public profile reads
-- `email_address` is **never** exposed in public profile reads
+- `email` is **never** exposed in public profile reads
 - Everything else under "Optional persona fields" is public when the profile is referenced from a post
+- `email_verified_at`, `password_hash`, `role`, `status` are always private
 
 ---
 
-## 7. Database Schema
+## 7. External Identity Linking
 
-To live in the existing PostgreSQL instance, alongside the dataset tables.
+The `user_identities` table links a local `users` row to external OAuth providers:
+
+```sql
+CREATE TABLE user_identities (
+    id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id         UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    provider        TEXT NOT NULL  -- 'google', 'github'
+    subject_id      TEXT NOT NULL  -- provider's stable user ID
+    email           TEXT,           -- from provider, may differ from users.email
+    display_name    TEXT,           -- from provider
+    avatar_url      TEXT,           -- from provider
+    linked_at       TIMESTAMPTZ NOT NULL DEFAULT now(),
+    
+    UNIQUE (provider, subject_id)
+);
+```
+
+This allows:
+- A single user to link multiple OAuth providers
+- Account recovery (if a user signs up with Google, then later with GitHub, they can link both to the same profile)
+- Pre-filling profile fields on first signup (pull `display_name` and `avatar_url` from the provider)
+
+---
+
+## 8. Database Schema
+
+To live in the existing PostgreSQL instance, alongside the dataset and social tables.
 
 ```sql
 CREATE TABLE users (
-    id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    firebase_uid    TEXT NOT NULL UNIQUE,
-    phone           TEXT NOT NULL UNIQUE,
-    display_name    TEXT,
-    avatar_url      TEXT,
-    bio             TEXT,
-    pronouns        TEXT,
-    location        TEXT,
-    external_links  JSONB DEFAULT '[]'::jsonb,
-    email_address   TEXT,
-    notify_by_email BOOLEAN NOT NULL DEFAULT FALSE,
-    role            TEXT NOT NULL DEFAULT 'user'    -- 'user' | 'admin'
-                    CHECK (role IN ('user', 'admin')),
-    status          TEXT NOT NULL DEFAULT 'active'  -- 'pending' | 'active' | 'suspended'
-                    CHECK (status IN ('pending', 'active', 'suspended')),
-    created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
-    updated_at      TIMESTAMPTZ NOT NULL DEFAULT now()
+    id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    email               TEXT NOT NULL UNIQUE,
+    email_verified_at   TIMESTAMPTZ,
+    password_hash       TEXT,  -- NULL if OAuth-only
+    display_name        TEXT,
+    avatar_url          TEXT,
+    bio                 TEXT,
+    pronouns            TEXT,
+    location            TEXT,
+    external_links      JSONB DEFAULT '[]'::jsonb,
+    notify_by_email     BOOLEAN NOT NULL DEFAULT FALSE,
+    role                TEXT NOT NULL DEFAULT 'user'
+                        CHECK (role IN ('user', 'admin')),
+    status              TEXT NOT NULL DEFAULT 'active'
+                        CHECK (status IN ('pending', 'active', 'suspended')),
+    created_at          TIMESTAMPTZ NOT NULL DEFAULT now(),
+    updated_at          TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE INDEX idx_users_firebase_uid ON users(firebase_uid);
-```
+CREATE TABLE user_identities (
+    id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id         UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    provider        TEXT NOT NULL,  -- 'google', 'github'
+    subject_id      TEXT NOT NULL,  -- provider's stable user ID
+    email           TEXT,
+    display_name    TEXT,
+    avatar_url      TEXT,
+    linked_at       TIMESTAMPTZ NOT NULL DEFAULT now(),
+    
+    UNIQUE (provider, subject_id),
+    INDEX idx_user_provider (user_id, provider)
+);
 
-Future social tables (posts, comments, follows, votes) will FK to `users.id`.
+CREATE TABLE email_verification_tokens (
+    id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id         UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    token           TEXT NOT NULL UNIQUE,
+    expires_at      TIMESTAMPTZ NOT NULL,
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE password_reset_tokens (
+    id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id         UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    token           TEXT NOT NULL UNIQUE,
+    expires_at      TIMESTAMPTZ NOT NULL,
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX idx_users_email ON users(email);
+CREATE INDEX idx_user_identities_user_id ON user_identities(user_id);
+CREATE INDEX idx_email_verification_tokens_user_id ON email_verification_tokens(user_id);
+CREATE INDEX idx_password_reset_tokens_user_id ON password_reset_tokens(user_id);
+```
 
 ---
 
-## 8. Firebase Project Configuration
+## 9. Email Configuration
 
-### Environment variables (frontend, all apps)
-
-```
-VITE_FIREBASE_API_KEY=
-VITE_FIREBASE_AUTH_DOMAIN=
-VITE_FIREBASE_PROJECT_ID=
-VITE_FIREBASE_STORAGE_BUCKET=
-VITE_FIREBASE_MESSAGING_SENDER_ID=
-VITE_FIREBASE_APP_ID=
-```
-
-These are not secrets — they are public Firebase project identifiers safe to ship in client bundles.
-
-### Environment variables (backend)
+The backend sends transactional emails (verification, password reset) via lagdaemon.com's existing email system. Configuration:
 
 ```
-FIREBASE_PROJECT_ID=
-FIREBASE_SERVICE_ACCOUNT_JSON=   # base64-encoded service account key, kept in GitHub Secrets
+SMTP_HOST=
+SMTP_PORT=
+SMTP_USERNAME=
+SMTP_PASSWORD=
+SMTP_FROM_ADDRESS=noreply@lagdaemon.com
 ```
 
-The service account key **is** secret and must never be committed.
+These go into the systemd service environment and GitHub Secrets (for CI).
 
-### Firebase console setup checklist
-
-1. Create or reuse a Firebase project (likely a fresh `djehuti` project, separate from KwestKarz)
-2. Enable Authentication → Sign-in methods → **Phone**
-3. Add `lagdaemon.com` and the local dev hosts to **Authorized domains**
-4. Configure quota and billing (phone SMS has a per-month free tier; budget alerts required)
-5. Configure App Check (reCAPTCHA v3) on the project to discourage automated abuse
-6. Generate a service account key for the backend; store the JSON in GitHub Secrets
+Email templates:
+- **Email verification** — "Click here to confirm your address" (link to `/auth/verify-email?token=...`)
+- **Password reset** — "Click here to set a new password" (link to `/auth/password-reset-form?token=...`)
 
 ---
 
-## 9. Operational Concerns
+## 10. OAuth Configuration
 
-- **SMS cost** — phone OTP costs money per send. App Check + a server-side rate limit on `/api/users/me` reduce exposure.
-- **Recovery** — phone number changes mean the user loses access. Document a manual admin path: contact `wwestlake@lagdaemon.com`, prove identity, admin updates `firebase_uid` and `phone`.
-- **Account deletion** — `DELETE /api/users/me` must also call Firebase Admin's `deleteUser` so the Firebase auth record is removed.
-- **Audit** — every admin-only action writes a row to an `admin_audit_log` table (out of scope here, but reserve the name).
+### Google OAuth
+
+1. Create or reuse a Google Cloud project at [console.cloud.google.com](https://console.cloud.google.com)
+2. Enable the "Google+ API"
+3. Create OAuth 2.0 credentials (type: Web application)
+   - Authorized JavaScript origins: `https://lagdaemon.com`, `http://localhost:5180`
+   - Authorized redirect URIs: `https://lagdaemon.com/auth/callback`, `http://localhost:5180/auth/callback`
+4. Store client ID and secret in GitHub Secrets and `.env.local`:
+   ```
+   GOOGLE_CLIENT_ID=
+   GOOGLE_CLIENT_SECRET=
+   ```
+
+### GitHub OAuth
+
+1. Go to GitHub Settings → Developer settings → OAuth Apps
+2. Create a new OAuth App
+   - Authorization callback URL: `https://lagdaemon.com/auth/callback`
+3. Store client ID and secret in GitHub Secrets and `.env.local`:
+   ```
+   GITHUB_CLIENT_ID=
+   GITHUB_CLIENT_SECRET=
+   ```
 
 ---
 
-## 10. Phasing
+## 11. Frontend Environment Variables
+
+```
+VITE_HCAPTCHA_SITE_KEY=  # public; embedded in signup form
+```
+
+hCaptcha site key is public (it's meant to be in the client bundle). The secret key stays in `.env` on the backend.
+
+---
+
+## 12. Phasing
 
 This spec is intentionally broader than the next implementation step. Recommended order:
 
 1. **Phase 1 — Identity scaffolding** (no user-visible surface)
-   - Firebase project + env vars wired into `Lagdaemon.Web`
-   - Backend `users` table + `POST/GET/PATCH /api/users/me`
-   - `AuthContext` + `LoginModal` components live but not yet linked from any header
+   - `users`, `user_identities`, `email_verification_tokens`, `password_reset_tokens` tables
+   - Email SMTP plumbing
+   - JWT generation and verification
+   - `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `POST /api/auth/refresh`
+   - `POST /api/auth/verify-email`, `POST /api/auth/password-reset`
+   - `AuthContext` + `LoginModal` (not yet wired into header)
+
 2. **Phase 2 — Optional login on lagdaemon.com**
-   - "Sign In" link appears in the homepage nav
+   - "Sign In" link in the homepage nav
+   - `LoginModal` with Email and OAuth tabs
    - Profile menu when signed in
    - Profile-edit page
+
 3. **Phase 3 — Admin panel** (separate route, role-gated)
    - User list, suspend/restore, role assignment
+   - Audit log
+
 4. **Phase 4 — Social surface** (new component)
    - Public read feed (anonymous-readable)
    - Authenticated post / comment / vote
@@ -267,14 +362,13 @@ The Djehuti dashboard itself is touched by **none** of these phases — it stays
 
 ---
 
-## 11. Open Questions
+## 13. Open Questions
 
-These need a decision before Phase 1 starts:
+These need decisions before Phase 1 starts:
 
-1. **Firebase project boundary** — share the KwestKarz Firebase project, or a fresh one for Djehuti? (Fresh is cleaner for billing, quotas, audit; shared is one less console to manage.)
-2. **Avatar storage** — Firebase Storage (matches the auth stack) or a `media` table + S3-style bucket already on the EC2 host?
-3. **Phone number formatting** — accept any E.164 or whitelist a country list?
-4. **Username/handle** — do we need a separate `@handle` field for social mentions, or is `display_name` enough? (Mastodon-style `@handle` is more robust against display-name collisions.)
+1. **Avatar storage** — Firebase Storage or a separate media bucket on the EC2 host? (Decision #34)
+2. **Social handle** — separate `@handle` field for mentions, or `display_name` only? (Decision #36)
+3. **Email system details** — what SMTP credentials are configured for lagdaemon.com? (host, port, username, from-address)
 
 ---
 
