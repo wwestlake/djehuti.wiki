@@ -15,6 +15,7 @@
 - [[Dashboard Overview]]
 - [[Data Library]]
 - [[Dataset Management Subsystem]]
+- [[Authentication and Identity|Authentication-and-Identity]]
 - [[Testing and Current Status]]
 
 ## Working Parts
