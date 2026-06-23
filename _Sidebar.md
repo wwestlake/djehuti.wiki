@@ -48,9 +48,3 @@
 - [[Contributing]]
 - [[Branching Strategy|Branching-Strategy]]
 - [[Pull Request Guidelines|Pull-Request-Guidelines]]
-
-## Contributing
-
-- [[Contributing]]
-- [[Branching Strategy|Branching-Strategy]]
-- [[Pull Request Guidelines|Pull-Request-Guidelines]]
