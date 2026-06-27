@@ -47,6 +47,7 @@
 ## Community & Content
 
 - [[Forum System|Forum-System]]
+- [[Community Personas System|Community-Personas-System]]
 - [[Blog System|Blog-System]]
 - [[Papers Tool|Papers-Tool]]
 
