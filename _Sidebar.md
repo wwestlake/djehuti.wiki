@@ -57,5 +57,6 @@
 ## Contributing
 
 - [[Contributing]]
+- [[Local Development Setup|Local-Development-Setup]]
 - [[Branching Strategy|Branching-Strategy]]
 - [[Pull Request Guidelines|Pull-Request-Guidelines]]
