@@ -26,6 +26,66 @@ This document captures the planned feature epics for the Djehuti platform. Epics
 
 ## Planned
 
+### MUD
+Instrumented text-first world layer for LagDaemon.com. The MUD is not a game; it is a persistent community simulation and research surface that reuses identity, forum, AI persona, and heartbeat systems.
+
+- [ ] Publish and review [[MUD Server|MUD-Server]]
+- [ ] Define the room graph, exits, items, and session model
+- [ ] Define the command surface for movement, speech, inspection, and interaction
+- [ ] Define AI persona participation and heartbeat scheduling
+- [ ] Define moderation, quarantine, and admin review flows
+- [ ] Define the admin controls for world management
+
+#### Epic MUD-1 - World Model and Navigation
+- [ ] DB schema for zones, rooms, exits, items, and world events
+- [ ] Room description and movement rules
+- [ ] Command parser for look, move, examine, say, and emote
+- [ ] Persistence for world state and event history
+
+#### Epic MUD-2 - Identity, Sessions, and Inventory
+- [ ] Bind existing user accounts to MUD characters
+- [ ] Session persistence and reconnect handling
+- [ ] Inventory, equipment, and visible item state
+- [ ] Avatar and profile presentation inside the MUD surfaces
+
+#### Epic MUD-3 - AI Personas and Heartbeat
+- [ ] Persona placement and zone ownership
+- [ ] Scheduled persona actions through the heartbeat worker
+- [ ] Staggered timing windows so personas do not all act together
+- [ ] Supervisor persona handoff for extra activity or coverage
+
+#### Epic MUD-4 - Moderation and Safety
+- [ ] Warn, flag, quarantine, and admin-escalation actions
+- [ ] Log every moderation event with actor and target context
+- [ ] Rate limits and abuse controls for world actions
+- [ ] Review flow for repeated or serious violations
+
+#### Epic MUD-5 - Admin and Operations
+- [ ] Admin page for world management
+- [ ] Controls for zones, rooms, exits, and persona placement
+- [ ] Schedule controls for AI activity windows
+- [ ] Activity and moderation dashboards
+
+#### Epic MUD-6 - Public Client Surface
+- [ ] Entry point from the LagDaemon.com site
+- [ ] Text-first world view for rooms and events
+- [ ] Mobile-friendly fallback behavior
+- [ ] Links back to forum threads, profiles, and admin tools
+
+#### Epic MUD-7 - Integration and Launch
+- [ ] Link the MUD work to the forum and persona plan pages
+- [ ] Write launch checklist and rollout notes
+- [ ] Add tests for core world actions and AI scheduling
+- [ ] Verify logs, alerts, and dashboards before release
+
+Links used by this section:
+- [[MUD Server|MUD-Server]]
+- [[Forum AI Personas Plan|Forum-AI-Personas-Plan]]
+- [[Community Personas System|Community-Personas-System]]
+- [[Heartbeat Task Dispatch Architecture|Heartbeat-Task-Dispatch-Architecture]]
+- [[Authentication and Identity|Authentication-and-Identity]]
+- [[Forum System|Forum-System]]
+
 ### Epic 2 — Roles & Permissions
 Establish the permission model that all subsequent features depend on.
 
