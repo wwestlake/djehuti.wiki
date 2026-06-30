@@ -64,6 +64,8 @@ The API reads configuration from environment variables (no `.env` file is commit
 | `CONNECTION_STRING` | ✅ | Full Npgsql connection string |
 | `JWT_SECRET` | ✅ | At least 32-character random string |
 | `ANTHROPIC_API_KEY` | optional | Enables AI persona + moderation phases in the heartbeat |
+| `BASE_URL` | optional | Base URL for email links (default: `https://lagdaemon.com`) |
+| `MAIL_FROM_ADDRESS` | optional | From address for outbound email (default: `noreply@lagdaemon.com`) |
 | `AWS_ACCESS_KEY_ID` | optional | S3 media uploads |
 | `AWS_SECRET_ACCESS_KEY` | optional | S3 media uploads |
 | `AWS_REGION` | optional | S3 region (e.g. `us-east-1`) |
