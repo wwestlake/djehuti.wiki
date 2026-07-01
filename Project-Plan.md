@@ -6,7 +6,7 @@ This document captures the planned feature epics for the Djehuti platform. Epics
 
 ## Completed
 
-### Epic 0 — Foundation
+### Epic 0 â€” Foundation
 - [x] Core measurement and protocol engine
 - [x] Dataset management subsystem
 - [x] Data Library and ingestion pipeline
@@ -14,7 +14,7 @@ This document captures the planned feature epics for the Djehuti platform. Epics
 - [x] AI-driven guided tours (driver.js)
 - [x] GitHub Actions deployment pipeline
 
-### Epic 1 — Authentication & Identity
+### Epic 1 â€” Authentication & Identity
 - [x] Email + password registration and login
 - [x] Email verification flow
 - [x] Password reset flow
@@ -27,7 +27,7 @@ This document captures the planned feature epics for the Djehuti platform. Epics
 ## Planned
 
 ### MUD
-Instrumented text-first world layer for LagDaemon.com. The MUD is not a game; it is a persistent community simulation and research surface that reuses identity, forum, AI persona, and heartbeat systems.
+Text-first multiplayer game for LagDaemon.com. The site is a science-and-AI platform; the MUD is its playable world layer. It should feel like a real game, while drawing setting, tone, and characters from the site's AI and research identity.
 
 - [ ] Publish and review [[MUD Server|MUD-Server]]
 - [ ] Define the room graph, exits, items, and session model
@@ -39,7 +39,7 @@ Instrumented text-first world layer for LagDaemon.com. The MUD is not a game; it
 #### Epic MUD-1 - World Model and Navigation
 - [ ] DB schema for zones, rooms, exits, items, and world events
 - [ ] Room description and movement rules
-- [ ] Command parser for look, move, examine, say, and emote
+- [ ] Command parser for look, move, examine, read, say, and emote
 - [ ] Persistence for world state and event history
 
 #### Epic MUD-2 - Identity, Sessions, and Inventory
@@ -51,11 +51,11 @@ Instrumented text-first world layer for LagDaemon.com. The MUD is not a game; it
 #### Epic MUD-3 - AI Personas and Heartbeat
 - [ ] Persona placement and zone ownership
 - [ ] Scheduled persona actions through the heartbeat worker
-- [ ] Staggered timing windows so personas do not all act together
+- [ ] Persona movement, speech, and object interaction
 - [ ] Supervisor persona handoff for extra activity or coverage
 
 #### Epic MUD-4 - Moderation and Safety
-- [ ] Warn, flag, quarantine, and admin-escalation actions
+- [ ] Warn, mute, flag, quarantine, and admin-escalation actions
 - [ ] Log every moderation event with actor and target context
 - [ ] Rate limits and abuse controls for world actions
 - [ ] Review flow for repeated or serious violations
@@ -65,14 +65,21 @@ Instrumented text-first world layer for LagDaemon.com. The MUD is not a game; it
 - [ ] Controls for zones, rooms, exits, and persona placement
 - [ ] Schedule controls for AI activity windows
 - [ ] Activity and moderation dashboards
+- [ ] Admin gameplay console
 
 #### Epic MUD-6 - Public Client Surface
 - [ ] Entry point from the LagDaemon.com site
-- [ ] Text-first world view for rooms and events
+- [ ] Text-first world view for rooms, people, and recent events
 - [ ] Mobile-friendly fallback behavior
 - [ ] Links back to forum threads, profiles, and admin tools
 
-#### Epic MUD-7 - Integration and Launch
+#### Epic MUD-7 - Game Content and Progression
+- [ ] Define the starter zone and its progression path
+- [ ] Add inspectable objects, readable lore, and interactive devices
+- [ ] Add doors, locks, keys, switches, and simple puzzle mechanics
+- [ ] Define rank, access, faction, or reputation hooks where useful
+
+#### Epic MUD-8 - Integration and Launch
 - [ ] Link the MUD work to the forum and persona plan pages
 - [ ] Write launch checklist and rollout notes
 - [ ] Add tests for core world actions and AI scheduling
@@ -86,16 +93,16 @@ Links used by this section:
 - [[Authentication and Identity|Authentication-and-Identity]]
 - [[Forum System|Forum-System]]
 
-### Epic 2 — Roles & Permissions
+### Epic 2 â€” Roles & Permissions
 Establish the permission model that all subsequent features depend on.
 
 - [ ] Revise `users.role` to `user` / `admin` only
-- [ ] `user_roles` table — scoped context roles (`module`, `role`, `scope_id`)
+- [ ] `user_roles` table â€” scoped context roles (`module`, `role`, `scope_id`)
 - [ ] Middleware/helper for checking permissions in API endpoints
 - [ ] Admin UI for assigning roles to users
 - [ ] Role display in user profile and user menu
 
-### Epic 3 — Forum System
+### Epic 3 â€” Forum System
 Standard hierarchical community forum.
 
 - [ ] DB schema: categories, forums, threads, posts, votes
@@ -107,20 +114,20 @@ Standard hierarchical community forum.
 - [ ] Moderator scoped role assignment
 - [ ] Anonymous read access
 
-### Epic 4 — Blog System
+### Epic 4 â€” Blog System
 Editorial publishing platform for long-form articles.
 
 - [ ] DB schema: sections, articles, tags, comments, media
 - [ ] Blog API endpoints (CRUD, publish workflow)
 - [ ] Markdown editor with live preview
 - [ ] Image upload to S3 and embed
-- [ ] Draft → Submitted → Published workflow
+- [ ] Draft â†’ Submitted â†’ Published workflow
 - [ ] Blog UI: section listing, article listing, article view, editor
 - [ ] Comment system (registered users)
 - [ ] Author and Editor scoped roles
 - [ ] Chart/visualization embedding from data tools (stretch)
 
-### Epic 5 — Papers Tool
+### Epic 5 â€” Papers Tool
 Collaborative research paper authoring with dataset and AI integration.
 
 - [ ] DB schema: projects, collaborators, credited authors, sections, datasets, media, comments
@@ -134,7 +141,7 @@ Collaborative research paper authoring with dataset and AI integration.
 - [ ] Published paper public view
 - [ ] PDF/export (stretch)
 
-### Epic 6 — S3 Media Storage
+### Epic 6 â€” S3 Media Storage
 Shared infrastructure for image and file uploads used by Blog and Papers.
 
 - [ ] S3 bucket provisioning and IAM configuration
@@ -142,7 +149,7 @@ Shared infrastructure for image and file uploads used by Blog and Papers.
 - [ ] Media management (list, delete)
 - [ ] Integration with Blog and Papers editors
 
-### Epic 7 — User Profiles & Social
+### Epic 7 â€” User Profiles & Social
 Basic social layer for the registered user community.
 
 - [ ] User profile page (display name, bio, avatar, pronouns, location)
@@ -150,7 +157,7 @@ Basic social layer for the registered user community.
 - [ ] Public profile view
 - [ ] Activity feed (posts, articles, papers published)
 
-### Epic 8 — Admin Console
+### Epic 8 â€” Admin Console
 Tools for system administrators to manage the platform.
 
 - [ ] User management (list, search, ban, role assignment)
