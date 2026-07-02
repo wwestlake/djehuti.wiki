@@ -169,6 +169,13 @@ New realms should be treated as content expansion on top of the same shared acco
 
 The long-term goal is that adding a realm becomes a world-building task, not an engine rewrite.
 
+Realm expansion should also leave room for:
+
+- realm-specific currencies
+- realm-specific item rules
+- realm-bound transfer restrictions
+- separate progression and roster distribution across realms
+
 ## Why Realms Matter
 
 Realms let the MUD support very different content without becoming incoherent.
@@ -192,6 +199,17 @@ That gives players a clear fiction:
 - enter that world's map and room network
 
 The first implementation may treat these as exits of type `portal`.
+
+## Realm Boundary Rules
+
+Realm design should assume that not every item or currency can move freely everywhere.
+
+The map and realm model should leave room for:
+
+- same-realm movement of characters and goods
+- controlled cross-realm travel through hubs and portals
+- no cross-realm wealth, item, or character transfer
+- future realm-specific restrictions on trade, crafting, and storage
 
 ## First Implementation Target
 

@@ -68,6 +68,7 @@ The world should support:
 - visible occupants
 - interaction with visible objects
 - persistent inventory and equipment
+- account-owned multi-character rosters with per-character state
 - public and restricted areas
 - event history and moderation history
 - map-aware navigation and discovery
@@ -202,6 +203,21 @@ Expected interactions:
 
 Personas should not be hidden machinery. They should appear in the world as characters with visible actions, locations, and style.
 
+## Character Roster Model
+
+The MUD should support more than one playable character per account.
+
+Core expectations:
+
+- free users can have one starter character in each realm
+- paid tiers can unlock additional character slots
+- paid extra slots can be placed in any realm
+- each character has separate inventory, balances, progression, and room state
+- characters do not transfer wealth, items, or identity across realm boundaries
+- realm-specific currencies must remain compatible with the multi-character model
+
+This is a roster system, not a shared account inventory pool.
+
 ## AI Integration
 
 The AI layer should participate through the same existing persona and heartbeat machinery used elsewhere in the platform.
@@ -261,6 +277,7 @@ The MUD should not:
 
 - [[Project Plan|Project-Plan]]
 - [[MUD Maps and Realms|MUD-Maps-and-Realms]]
+- [[MUD Multi-Character System|MUD-Multi-Character-System]]
 - [[Forum AI Personas Plan|Forum-AI-Personas-Plan]]
 - [[Community Personas System|Community-Personas-System]]
 - [[Heartbeat Task Dispatch Architecture|Heartbeat-Task-Dispatch-Architecture]]

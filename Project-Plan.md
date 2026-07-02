@@ -46,8 +46,11 @@ Text-first multiplayer game for LagDaemon.com. The site is a science-and-AI plat
 
 #### Epic MUD-2 - Identity, Sessions, and Inventory
 - [ ] Bind existing user accounts to MUD characters
+- [ ] Add roster-based multi-character support with realm-aware slot entitlements
 - [ ] Session persistence and reconnect handling
 - [ ] Inventory, equipment, and visible item state
+- [ ] Keep character inventory, balances, and progression fully separate
+- [ ] Add per-character display name, roleplay stats, and skills
 - [ ] Avatar and profile presentation inside the MUD surfaces
 
 #### Epic MUD-3 - AI Personas and Heartbeat
@@ -86,7 +89,19 @@ Text-first multiplayer game for LagDaemon.com. The site is a science-and-AI plat
 - [ ] Add doors, locks, keys, switches, and simple puzzle mechanics
 - [ ] Define rank, access, faction, or reputation hooks where useful
 
-#### Epic MUD-8 - Integration and Launch
+#### Epic MUD-8 - Multi-Character Roster and Realm Economies
+- [ ] Add one free starter character per realm
+- [ ] Add shared paid slot pool across all realms
+- [ ] Add character roster selection before world entry
+- [ ] Add character create/delete flows with slot recovery rules
+- [ ] Add per-character currency balances
+- [ ] Add Patreon extra-slot add-on support at `$5/month`
+- [ ] Define medieval coin-and-gem economy rules
+- [ ] Define sci-fi credit economy rules
+- [ ] Enforce no cross-realm wealth, item, or character transfer
+- [ ] Add per-character roleplay stats and skill progression rules
+
+#### Epic MUD-9 - Integration and Launch
 - [ ] Link the MUD work to the forum and persona plan pages
 - [ ] Write launch checklist and rollout notes
 - [ ] Add tests for core world actions and AI scheduling
@@ -95,6 +110,7 @@ Text-first multiplayer game for LagDaemon.com. The site is a science-and-AI plat
 Links used by this section:
 - [[MUD Server|MUD-Server]]
 - [[MUD Maps and Realms|MUD-Maps-and-Realms]]
+- [[MUD Multi-Character System|MUD-Multi-Character-System]]
 - [[MUD Resources and Crafting|MUD-Resources-and-Crafting]]
 - [[Forum AI Personas Plan|Forum-AI-Personas-Plan]]
 - [[Community Personas System|Community-Personas-System]]

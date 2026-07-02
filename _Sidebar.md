@@ -57,6 +57,7 @@
 - [[Project Idea Server|Project-Idea-Server]]
 - [[MUD Server|MUD-Server]]
 - [[MUD Maps and Realms|MUD-Maps-and-Realms]]
+- [[MUD Multi-Character System|MUD-Multi-Character-System]]
 - [[MUD Resources and Crafting|MUD-Resources-and-Crafting]]
 
 ## Contributing
