@@ -1,12 +1,12 @@
 # MUD World Content
 
-This page is the current content inventory of the LagDaemon MUD world: zones, rooms, lore figures, crafting resources, and recipes. It reflects the production database after the 2026-07-02 world expansion (`migrations/20260702_mud_world_expansion.sql`).
+This page is the current content inventory of the LagDaemon MUD world: zones, rooms, lore figures, crafting resources, and recipes. It reflects the production database after the two 2026-07-02 world expansions (`migrations/20260702_mud_world_expansion.sql` and `migrations/20260702_mud_greenwood_vagrant_star.sql`).
 
 For the design specs behind this content, see [[MUD Maps and Realms|MUD-Maps-and-Realms]] and [[MUD Resources and Crafting|MUD-Resources-and-Crafting]].
 
 ## World Structure
 
-The world has 2 realms joined by a shared portal hub, containing 7 zones and 39 rooms.
+The world has 2 realms joined by a shared portal hub, containing 9 zones and 51 rooms.
 
 | Zone | Realm | Rooms |
 |---|---|---|
@@ -15,8 +15,10 @@ The world has 2 realms joined by a shared portal hub, containing 7 zones and 39 
 | Inner Keep (`research-wing`) | Medieval | 3 |
 | Lower Vaults | Medieval | 5 |
 | Outer Ward | Medieval | 6 |
+| Greenwood | Medieval | 6 |
 | Star Reach | Sci-Fi | 11 |
 | Drift Ring | Sci-Fi | 6 |
+| Vagrant Star | Sci-Fi | 6 |
 
 Realm entry points: Medieval characters start at `keep-gate`; Sci-Fi characters start at `transit-dock`. Both rooms hold a portal back to the Threshold of Realms.
 
@@ -49,6 +51,21 @@ Entered west from the Keep Gate.
 
 Layout: the Bailey Yard is the hub (east to Keep Gate, north up the Gate Tower, west along Kennel Row, south to the Old Well). The Herb Garden sits between the Kennel Row gate and the Gate Tower walk. Tannery Lane is west of the Old Well.
 
+### Greenwood (added 2026-07-02, second pass)
+
+Entered through the postern gate west of Tannery Lane.
+
+| Room | Slug | Lore figure | Resource |
+|---|---|---|---|
+| Greenwood Edge | `greenwood-edge` | Verge Warden | Willow Bark |
+| Hunter's Trail | `hunters-trail` | Silent Hunter | Sinew Cord |
+| Charcoal Camp | `charcoal-camp` | Charcoal Burner | Pitch Knot |
+| Shrine Clearing | `shrine-clearing` | Moss Idol | Moon Moss |
+| River Ford | `river-ford` | Ferry Post | River Clay |
+| Watch Oak | `watch-oak` | Oak Sentinel | Oak Gall |
+
+Layout: Greenwood Edge is the hub (east to Tannery Lane, west along the Hunter's Trail, south to the River Ford, north to the Watch Oak). The Charcoal Camp is south of the trail; the Shrine Clearing is at the trail's western end.
+
 ## Sci-Fi Realm
 
 ### Star Reach
@@ -70,9 +87,24 @@ Entered by freight lift down from the Salvage Bay.
 
 Layout: the Ring Junction is the hub (up to Salvage Bay, east into the Cargo Spine, west around the Botany Loop, south through a sealed door to the Broadcast Vault). The Drone Foundry is south of the Cargo Spine; the Medbay Annex is south of the Botany Loop.
 
+### Vagrant Star (added 2026-07-02, second pass)
+
+A derelict freighter docked east of the Cargo Spine. Its crew is unresolved, its captain's log still loops on the bridge, and the ship's cat, Bosun, holds the cargo hollow.
+
+| Room | Slug | Lore figure | Resource |
+|---|---|---|---|
+| Umbilical Gantry | `umbilical-gantry` | Clamp Warden | Tether Line |
+| Wreck Airlock | `wreck-airlock` | Pressure Ghost | Seal Ring |
+| Shattered Bridge | `shattered-bridge` | Captain's Log | Nav Crystal |
+| Crew Berths | `crew-berths` | Bunk Shrine | Thermal Blanket |
+| Engine Crypt | `engine-crypt` | Drive Echo | Plasma Cell |
+| Cargo Hollow | `cargo-hollow` | Ship's Cat | Ration Tin |
+
+Layout: the Wreck Airlock is the hub (west back through the Umbilical Gantry to the Cargo Spine, north through a sealed door to the Shattered Bridge, east to the Crew Berths, south to the Cargo Hollow). The Engine Crypt is below the Crew Berths.
+
 ## Crafting Recipes
 
-Recipes are hand-authored in code (`src/Djehuti.Api/MudRepository.fs`, `craftRecipes`). Crafting consumes the ingredients and adds the output to inventory. 20 recipes as of 2026-07-02.
+Recipes are hand-authored in code (`src/Djehuti.Api/MudRepository.fs`, `craftRecipes`). Crafting consumes the ingredients and adds the output to inventory. 26 recipes as of 2026-07-02.
 
 ### Base recipes
 
@@ -108,6 +140,19 @@ Recipes are hand-authored in code (`src/Djehuti.Api/MudRepository.fs`, `craftRec
 | Field Medkit | sterile-gauze + nutrient-gel | Sci-Fi |
 | Courier Drone | servo-core + beacon-shell | Sci-Fi |
 | Cipher Spike | cipher-tape + mag-clamp | Sci-Fi |
+
+### Second expansion recipes (added 2026-07-02, second pass)
+
+Each of the 12 second-pass resources is used by exactly one recipe.
+
+| Recipe | Ingredients | Realm theme |
+|---|---|---|
+| Forest Salve | willow-bark + moon-moss | Medieval |
+| Trail Kit | sinew-cord + pitch-knot | Medieval |
+| Ink Vessel | oak-gall + river-clay | Medieval |
+| Void Tether | tether-line + seal-ring | Sci-Fi |
+| Nav Core | nav-crystal + plasma-cell | Sci-Fi |
+| Survival Pack | thermal-blanket + ration-tin | Sci-Fi |
 
 ## Resource Notes
 
