@@ -1,12 +1,12 @@
 # MUD World Content
 
-This page is the current content inventory of the LagDaemon MUD world: zones, rooms, lore figures, crafting resources, and recipes. It reflects the production database after the two 2026-07-02 world expansions (`migrations/20260702_mud_world_expansion.sql` and `migrations/20260702_mud_greenwood_vagrant_star.sql`).
+This page is the current content inventory of the LagDaemon MUD world: zones, rooms, lore figures, crafting resources, and recipes. It reflects the production database after the three 2026-07-02 world expansions (`migrations/20260702_mud_world_expansion.sql`, `migrations/20260702_mud_greenwood_vagrant_star.sql`, and `migrations/20260702_mud_double_expansion.sql`).
 
 For the design specs behind this content, see [[MUD Maps and Realms|MUD-Maps-and-Realms]] and [[MUD Resources and Crafting|MUD-Resources-and-Crafting]].
 
 ## World Structure
 
-The world has 2 realms joined by a shared portal hub, containing 9 zones and 51 rooms.
+The world has 2 realms joined by a shared portal hub, containing 13 zones and 75 rooms.
 
 | Zone | Realm | Rooms |
 |---|---|---|
@@ -16,9 +16,13 @@ The world has 2 realms joined by a shared portal hub, containing 9 zones and 51 
 | Lower Vaults | Medieval | 5 |
 | Outer Ward | Medieval | 6 |
 | Greenwood | Medieval | 6 |
+| Hollow Hills | Medieval | 6 |
+| Beacon Crag | Medieval | 6 |
 | Star Reach | Sci-Fi | 11 |
 | Drift Ring | Sci-Fi | 6 |
 | Vagrant Star | Sci-Fi | 6 |
+| Signal Sea | Sci-Fi | 6 |
+| Outer Hull | Sci-Fi | 6 |
 
 Realm entry points: Medieval characters start at `keep-gate`; Sci-Fi characters start at `transit-dock`. Both rooms hold a portal back to the Threshold of Realms.
 
@@ -66,6 +70,36 @@ Entered through the postern gate west of Tannery Lane.
 
 Layout: Greenwood Edge is the hub (east to Tannery Lane, west along the Hunter's Trail, south to the River Ford, north to the Watch Oak). The Charcoal Camp is south of the trail; the Shrine Clearing is at the trail's western end.
 
+### Hollow Hills (added 2026-07-02, third pass)
+
+Faerie under-hill country, entered through a turf door west of the Shrine Clearing.
+
+| Room | Slug | Lore figure | Resource |
+|---|---|---|---|
+| Barrow Gate | `barrow-gate` | Door Knocker | Grave Iron |
+| Hollow Court | `hollow-court` | Hollow Herald | Root Amber |
+| Twilight Market | `twilight-market` | Bargain Crow | Thistle Silk |
+| Sleepers' Barrow | `sleepers-barrow` | Eldest Sleeper | Dream Wax |
+| Echo Pool | `echo-pool` | Borrowed Voice | Echo Water |
+| Candle Warren | `candle-warren` | Candle Keeper | Ever-Tallow |
+
+Layout: the Barrow Gate is the hub (east out to the shrine, west down to the Hollow Court, north into the Candle Warren, south among the Sleepers). The Twilight Market is above the court; the Echo Pool is the deepest chamber, west of the court.
+
+### Beacon Crag (added 2026-07-02, third pass)
+
+The mountain heights, climbed north from the Watch Oak.
+
+| Room | Slug | Lore figure | Resource |
+|---|---|---|---|
+| Scree Path | `scree-path` | Cairn Marker | Sky Slate |
+| Hermit Cell | `hermit-cell` | Crag Hermit | Beeswax Block |
+| Beacon Platform | `beacon-platform` | Cold Beacon | Beacon Coal |
+| Eyrie Ledge | `eyrie-ledge` | Pale Falcon | Falcon Feather |
+| Cloud Shelf | `cloud-shelf` | Weather Stone | Mist Crystal |
+| Star Ring | `star-ring` | Ring Watcher | Star Iron |
+
+Layout: the ascent runs Watch Oak → Scree Path → Beacon Platform → Cloud Shelf → Star Ring. The Hermit Cell is west off the path; the Eyrie Ledge is east off the platform.
+
 ## Sci-Fi Realm
 
 ### Star Reach
@@ -102,9 +136,39 @@ A derelict freighter docked east of the Cargo Spine. Its crew is unresolved, its
 
 Layout: the Wreck Airlock is the hub (west back through the Umbilical Gantry to the Cargo Spine, north through a sealed door to the Shattered Bridge, east to the Crew Berths, south to the Cargo Hollow). The Engine Crypt is below the Crew Berths.
 
+### Signal Sea (added 2026-07-02, third pass)
+
+A data realm inside the station's archived broadcasts, entered with `dive` from the Broadcast Vault (return with `surface`).
+
+| Room | Slug | Lore figure | Resource |
+|---|---|---|---|
+| Static Shore | `static-shore` | Lighthouse Daemon | Static Pearl |
+| Packet Reef | `packet-reef` | Reef Shepherd | Packet Shell |
+| Archive Atoll | `archive-atoll` | Index Siren | Index Coral |
+| Carrier Wave | `carrier-wave` | Wave Rider | Carrier Thread |
+| Ghost Frequency | `ghost-frequency` | Lost Broadcast | Phantom Code |
+| Dead Channel | `dead-channel` | Silence Warden | Silence Glass |
+
+Layout: the Static Shore is the hub (`surface` back to the vault, east across the Packet Reef to the Archive Atoll, north onto the Carrier Wave toward the Ghost Frequency, west onto the Dead Channel).
+
+### Outer Hull (added 2026-07-02, third pass)
+
+The EVA surface of the Vagrant Star, entered with `eva` from the Wreck Airlock (return with `airlock`).
+
+| Room | Slug | Lore figure | Resource |
+|---|---|---|---|
+| Hull Gangway | `hull-gangway` | Hull Writing | Void Barnacle |
+| Dorsal Spine | `dorsal-spine` | Spine Runner | Mag Bearing |
+| The Scar | `the-scar` | Impact Witness | Scar Glass |
+| Antenna Forest | `antenna-forest` | Whisper Antenna | Aerial Wire |
+| Solar Vane | `solar-vane` | Vane Tender | Vane Foil |
+| Stargazer Blister | `stargazer-blister` | Stargazer Couch | Lens Shard |
+
+Layout: the Hull Gangway is the hub (`airlock` back inside, north up the Dorsal Spine to The Scar, east through the Antenna Forest to the Solar Vane and up to the Stargazer Blister). The Scar is the impact site from the captain's log.
+
 ## Crafting Recipes
 
-Recipes are hand-authored in code (`src/Djehuti.Api/MudRepository.fs`, `craftRecipes`). Crafting consumes the ingredients and adds the output to inventory. 26 recipes as of 2026-07-02.
+Recipes are hand-authored in code (`src/Djehuti.Api/MudRepository.fs`, `craftRecipes`). Crafting consumes the ingredients and adds the output to inventory. 38 recipes as of 2026-07-02.
 
 ### Base recipes
 
@@ -153,6 +217,25 @@ Each of the 12 second-pass resources is used by exactly one recipe.
 | Void Tether | tether-line + seal-ring | Sci-Fi |
 | Nav Core | nav-crystal + plasma-cell | Sci-Fi |
 | Survival Pack | thermal-blanket + ration-tin | Sci-Fi |
+
+### Third expansion recipes (added 2026-07-02, third pass)
+
+Each of the 24 third-pass resources is used by exactly one recipe.
+
+| Recipe | Ingredients | Theme |
+|---|---|---|
+| Dream Candle | dream-wax + ever-tallow | Hollow Hills |
+| Amber Ward | grave-iron + root-amber | Hollow Hills |
+| Bottled Echo | echo-water + thistle-silk | Hollow Hills |
+| Star Ingot | star-iron + beacon-coal | Beacon Crag |
+| Message Quill | falcon-feather + beeswax-block | Beacon Crag |
+| Weather Glass | mist-crystal + sky-slate | Beacon Crag |
+| Signal Locket | static-pearl + packet-shell | Signal Sea |
+| Living Index | index-coral + carrier-thread | Signal Sea |
+| Silent Key | phantom-code + silence-glass | Signal Sea |
+| Witness Lens | scar-glass + lens-shard | Outer Hull |
+| Barnacle Anchor | void-barnacle + mag-bearing | Outer Hull |
+| Solar Kite | vane-foil + aerial-wire | Outer Hull |
 
 ## Resource Notes
 
