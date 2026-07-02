@@ -39,8 +39,10 @@ Text-first multiplayer game for LagDaemon.com. The site is a science-and-AI plat
 #### Epic MUD-1 - World Model and Navigation
 - [ ] DB schema for zones, rooms, exits, items, and world events
 - [ ] Room description and movement rules
+- [ ] Exit types for stairs, elevators, portals, gates, and special travel
 - [ ] Command parser for look, move, examine, read, say, and emote
 - [ ] Persistence for world state and event history
+- [ ] Node-map model for room discovery and navigation
 
 #### Epic MUD-2 - Identity, Sessions, and Inventory
 - [ ] Bind existing user accounts to MUD characters
@@ -70,10 +72,14 @@ Text-first multiplayer game for LagDaemon.com. The site is a science-and-AI plat
 #### Epic MUD-6 - Public Client Surface
 - [ ] Entry point from the LagDaemon.com site
 - [ ] Text-first world view for rooms, people, and recent events
+- [ ] Desktop map panel and phone map overlay
 - [ ] Mobile-friendly fallback behavior
 - [ ] Links back to forum threads, profiles, and admin tools
 
 #### Epic MUD-7 - Game Content and Progression
+- [ ] Add starting hub with realm choice portals
+- [ ] Define medieval realm starter path
+- [ ] Define sci-fi realm starter path
 - [ ] Define the starter zone and its progression path
 - [ ] Add inspectable objects, readable lore, and interactive devices
 - [ ] Add resources, recipes, and first crafting loops
@@ -88,6 +94,7 @@ Text-first multiplayer game for LagDaemon.com. The site is a science-and-AI plat
 
 Links used by this section:
 - [[MUD Server|MUD-Server]]
+- [[MUD Maps and Realms|MUD-Maps-and-Realms]]
 - [[MUD Resources and Crafting|MUD-Resources-and-Crafting]]
 - [[Forum AI Personas Plan|Forum-AI-Personas-Plan]]
 - [[Community Personas System|Community-Personas-System]]

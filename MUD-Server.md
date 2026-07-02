@@ -70,6 +70,8 @@ The world should support:
 - persistent inventory and equipment
 - public and restricted areas
 - event history and moderation history
+- map-aware navigation and discovery
+- multiple themed realms connected by shared hub logic
 
 ## Core Player Loop
 
@@ -95,6 +97,14 @@ The command surface should be rich enough to support actual play.
 - `go <exit>`
 - `enter <place>`
 - `leave`
+
+The exit model should also support typed travel links such as:
+
+- stairs up / down
+- elevators
+- ladders
+- portals
+- gates
 
 ### Perception
 
@@ -167,6 +177,11 @@ The strongest content direction is:
 - machine vaults
 - sealed doors
 - terminals, ledgers, bells, maps, and strange devices
+
+The MUD should also support multiple realm styles under one unified world model, beginning with:
+
+- medieval
+- sci-fi
 
 The site is about AI and science. The game should borrow that identity through setting, objects, factions, and characters, not through sterile jargon.
 
@@ -245,6 +260,7 @@ The MUD should not:
 ## Related Planning Pages
 
 - [[Project Plan|Project-Plan]]
+- [[MUD Maps and Realms|MUD-Maps-and-Realms]]
 - [[Forum AI Personas Plan|Forum-AI-Personas-Plan]]
 - [[Community Personas System|Community-Personas-System]]
 - [[Heartbeat Task Dispatch Architecture|Heartbeat-Task-Dispatch-Architecture]]
