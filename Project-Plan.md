@@ -76,6 +76,7 @@ Text-first multiplayer game for LagDaemon.com. The site is a science-and-AI plat
 #### Epic MUD-7 - Game Content and Progression
 - [ ] Define the starter zone and its progression path
 - [ ] Add inspectable objects, readable lore, and interactive devices
+- [ ] Add resources, recipes, and first crafting loops
 - [ ] Add doors, locks, keys, switches, and simple puzzle mechanics
 - [ ] Define rank, access, faction, or reputation hooks where useful
 
@@ -87,6 +88,7 @@ Text-first multiplayer game for LagDaemon.com. The site is a science-and-AI plat
 
 Links used by this section:
 - [[MUD Server|MUD-Server]]
+- [[MUD Resources and Crafting|MUD-Resources-and-Crafting]]
 - [[Forum AI Personas Plan|Forum-AI-Personas-Plan]]
 - [[Community Personas System|Community-Personas-System]]
 - [[Heartbeat Task Dispatch Architecture|Heartbeat-Task-Dispatch-Architecture]]
