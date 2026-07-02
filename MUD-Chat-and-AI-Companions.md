@@ -105,6 +105,11 @@ An AI companion is not an extra pet or helper object bolted onto the player.
 
 It is a real character slot occupied by an AI-driven character.
 
+The platform should support two companion operating models:
+
+- platform-managed companion AI
+- BYO OpenAI key companion AI
+
 ## Companion Rules
 
 The AI companion model should follow these rules:
@@ -117,6 +122,97 @@ The AI companion model should follow these rules:
 - the companion speaks and acts under its own character identity
 
 This keeps companions compatible with the roster system rather than creating a second inconsistent model.
+
+## BYO OpenAI Key Support
+
+Paid users should be able to bring their own OpenAI API key and attach it to a companion-capable character.
+
+This should be treated as a premium configuration option, not the default requirement for using the MUD.
+
+### Core BYO Rules
+
+- the player provides their own OpenAI API key
+- the key is used only for that player's companion features
+- the companion still consumes a normal character slot
+- BYO key support does not bypass realm, roster, moderation, or logging rules
+- the player should be able to enable, disable, rotate, or remove the key
+
+### Why Support BYO
+
+BYO support gives players:
+
+- more control over model cost
+- more control over model usage
+- a path to higher-activity companion play without making the platform absorb every token cost
+- a premium personalization feature for serious players
+
+### Security Requirements
+
+Player-provided API keys are sensitive credentials and must be treated that way.
+
+The implementation should require:
+
+- encrypted storage at rest
+- masked display in the UI
+- no plaintext echo after save
+- clear owner-only access controls
+- server-side use only
+- audit logging for add, remove, and rotate events
+
+The key should never be exposed to other players, never embedded in client code, and never shown back in full after initial entry.
+
+### Scope Control
+
+BYO key usage should be scoped only to companion behaviors explicitly covered by the product.
+
+Examples:
+
+- chat responses
+- autonomous gathering or crafting decisions
+- scheduled offline actions
+- character-flavored roleplay speech
+
+It should not become an unrestricted raw model playground through the MUD UI.
+
+### Product Positioning
+
+The cleanest first product model is:
+
+- paid tier unlocks eligibility for AI companion features
+- BYO OpenAI key is an optional add-on configuration for those eligible users
+
+That means the player is paying for the feature surface and platform integration, while optionally supplying their own model spend.
+
+### Usage Controls
+
+The BYO model should define:
+
+- which actions are allowed to invoke the model
+- per-character activity limits
+- optional token or action budgeting
+- online vs offline usage windows
+- emergency kill switch for abusive or runaway behavior
+
+### Failure Behavior
+
+If a BYO key fails, expires, hits quota, or is removed:
+
+- the companion should fail gracefully
+- the character should remain intact
+- the player should get a clear status message
+- the system should stop autonomous AI activity rather than degrade into broken spammy behavior
+
+### Moderation Still Applies
+
+BYO does not weaken trust and safety rules.
+
+Even when the player supplies the model key:
+
+- moderation applies
+- logging applies
+- disclosure policy applies
+- social-mode guardrails apply
+- rate limits apply
 
 ## Sociability Toggle
 
@@ -218,6 +314,10 @@ Then later slices can add:
 
 The following decisions still need explicit resolution:
 
+- whether BYO OpenAI key support is available at the first companion launch or in a follow-on slice
+- whether BYO is limited to certain paid tiers or any paid tier with companion access
+- whether platform-managed AI and BYO AI can coexist on the same account
+- whether BYO usage needs separate per-day or per-character caps even when the player pays the model bill
 - whether AI companions must be visibly disclosed
 - whether companions can act while the player is online
 - whether companions can trade with real players

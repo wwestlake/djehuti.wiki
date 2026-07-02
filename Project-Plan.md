@@ -108,9 +108,12 @@ Text-first multiplayer game for LagDaemon.com. The site is a science-and-AI plat
 - [ ] Add character-scoped mute, block, report, and rate-limiting controls
 - [ ] Define chat history persistence rules by channel type
 - [ ] Add AI companion support as a slot-bound character model
+- [ ] Add optional BYO OpenAI API key support for eligible companion users
+- [ ] Add secure key storage, rotation, masking, and owner-only management
 - [ ] Add player-controlled social vs solitary companion mode
 - [ ] Decide AI disclosure policy for chat and trade surfaces
 - [ ] Define online/offline concurrency rules for AI companions
+- [ ] Define BYO usage limits, failure behavior, and kill-switch controls
 - [ ] Add safety guardrails for AI social interaction and trade behavior
 
 #### Epic MUD-10 - Integration and Launch
