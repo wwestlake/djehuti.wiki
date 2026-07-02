@@ -101,7 +101,19 @@ Text-first multiplayer game for LagDaemon.com. The site is a science-and-AI plat
 - [ ] Enforce no cross-realm wealth, item, or character transfer
 - [ ] Add per-character roleplay stats and skill progression rules
 
-#### Epic MUD-9 - Integration and Launch
+#### Epic MUD-9 - Chat Identity and AI Companions
+- [ ] Make chat identity fully character-scoped rather than account-scoped
+- [ ] Add local, global, party, whisper, and faction channel models
+- [ ] Prevent normal players from linking multiple characters back to one account
+- [ ] Add character-scoped mute, block, report, and rate-limiting controls
+- [ ] Define chat history persistence rules by channel type
+- [ ] Add AI companion support as a slot-bound character model
+- [ ] Add player-controlled social vs solitary companion mode
+- [ ] Decide AI disclosure policy for chat and trade surfaces
+- [ ] Define online/offline concurrency rules for AI companions
+- [ ] Add safety guardrails for AI social interaction and trade behavior
+
+#### Epic MUD-10 - Integration and Launch
 - [ ] Link the MUD work to the forum and persona plan pages
 - [ ] Write launch checklist and rollout notes
 - [ ] Add tests for core world actions and AI scheduling
@@ -111,6 +123,7 @@ Links used by this section:
 - [[MUD Server|MUD-Server]]
 - [[MUD Maps and Realms|MUD-Maps-and-Realms]]
 - [[MUD Multi-Character System|MUD-Multi-Character-System]]
+- [[MUD Chat and AI Companions|MUD-Chat-and-AI-Companions]]
 - [[MUD Resources and Crafting|MUD-Resources-and-Crafting]]
 - [[Forum AI Personas Plan|Forum-AI-Personas-Plan]]
 - [[Community Personas System|Community-Personas-System]]

@@ -127,6 +127,8 @@ The exit model should also support typed travel links such as:
 - `shout <text>`
 - `emote <action>`
 
+The social identity on these channels should always be the active character, never the underlying account.
+
 ### Object Interaction
 
 - `get <item>`
@@ -228,6 +230,7 @@ The MUD server should support:
 - supervisor-driven activation of off-duty personas
 - persona movement between rooms
 - persona speech, emotes, and object interaction
+- future AI companion characters occupying normal player character slots
 - forum-aware responses when the world produces interesting events
 - logging of every AI action with clear provenance
 
@@ -278,6 +281,7 @@ The MUD should not:
 - [[Project Plan|Project-Plan]]
 - [[MUD Maps and Realms|MUD-Maps-and-Realms]]
 - [[MUD Multi-Character System|MUD-Multi-Character-System]]
+- [[MUD Chat and AI Companions|MUD-Chat-and-AI-Companions]]
 - [[Forum AI Personas Plan|Forum-AI-Personas-Plan]]
 - [[Community Personas System|Community-Personas-System]]
 - [[Heartbeat Task Dispatch Architecture|Heartbeat-Task-Dispatch-Architecture]]
