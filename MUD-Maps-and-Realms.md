@@ -152,6 +152,23 @@ These are world-style choices, not separate products.
 
 They should coexist in one MUD framework.
 
+## Future Realm Creation
+
+The system should support adding new realms later without redesigning the MUD.
+
+That means realm creation should eventually support:
+
+- a new realm identifier
+- a new entry portal from the shared hub
+- its own zones and rooms
+- its own map graph
+- its own items, devices, and progression loops
+- optional realm-specific movement types or rules
+
+New realms should be treated as content expansion on top of the same shared account, character, inventory, permissions, and event systems.
+
+The long-term goal is that adding a realm becomes a world-building task, not an engine rewrite.
+
 ## Why Realms Matter
 
 Realms let the MUD support very different content without becoming incoherent.
