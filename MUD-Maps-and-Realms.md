@@ -169,6 +169,16 @@ New realms should be treated as content expansion on top of the same shared acco
 
 The long-term goal is that adding a realm becomes a world-building task, not an engine rewrite.
 
+The current planned realm roadmap is:
+
+- Medieval
+- Sci-Fi
+- The Veil
+- The Wild March
+- The Drowned Reach
+
+See [[MUD Realm Roadmap|MUD-Realm-Roadmap]] for the full expansion plan.
+
 Realm expansion should also leave room for:
 
 - realm-specific currencies
@@ -234,3 +244,9 @@ Do not require:
 - complex minimap fog systems
 
 The first job is structure, not spectacle.
+
+## Related Pages
+
+- [[MUD Realm Roadmap|MUD-Realm-Roadmap]]
+- [[MUD Resources and Crafting|MUD-Resources-and-Crafting]]
+- [[MUD Multi-Character System|MUD-Multi-Character-System]]

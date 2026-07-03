@@ -83,6 +83,9 @@ Text-first multiplayer game for LagDaemon.com. The site is a science-and-AI plat
 - [ ] Add starting hub with realm choice portals
 - [ ] Define medieval realm starter path
 - [ ] Define sci-fi realm starter path
+- [ ] Define The Veil realm starter path
+- [ ] Define The Wild March realm starter path
+- [ ] Define The Drowned Reach realm starter path
 - [ ] Define the starter zone and its progression path
 - [ ] Add inspectable objects, readable lore, and interactive devices
 - [ ] Add resources, recipes, and first crafting loops
@@ -125,6 +128,7 @@ Text-first multiplayer game for LagDaemon.com. The site is a science-and-AI plat
 Links used by this section:
 - [[MUD Server|MUD-Server]]
 - [[MUD Maps and Realms|MUD-Maps-and-Realms]]
+- [[MUD Realm Roadmap|MUD-Realm-Roadmap]]
 - [[MUD Multi-Character System|MUD-Multi-Character-System]]
 - [[MUD Chat and AI Companions|MUD-Chat-and-AI-Companions]]
 - [[MUD Resources and Crafting|MUD-Resources-and-Crafting]]
