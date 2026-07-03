@@ -18,6 +18,7 @@
 - [[Authentication and Identity|Authentication-and-Identity]]
 - [[Semantic Graph Preprocessing Engine]]
 - [[Semantic Graph Phase 2: Local Embeddings and Storage|Semantic-Graph-Phase-2-Local-Embeddings-and-Storage]]
+- [[Server Capacity and Operational Guardrails]]
 - [[Testing and Current Status]]
 
 ## Working Parts

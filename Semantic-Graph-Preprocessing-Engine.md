@@ -2,6 +2,8 @@
 
 This page defines the local preprocessing and semantic graph engine proposed for Djehuti as a scalable alternative to sending raw context directly into external generative models.
 
+For production operating limits and the server-side lessons learned while rolling this out on the current machine, see [[Server Capacity and Operational Guardrails]].
+
 The core idea is simple:
 
 - ingest raw system text locally
