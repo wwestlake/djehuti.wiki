@@ -172,3 +172,11 @@ Djehuti.Reporting
 ```
 
 For now, one library keeps early iteration fast while the core concepts settle.
+
+## Emerging Local Semantic Layer
+
+Djehuti is also moving toward a local semantic preprocessing and retrieval layer that sits in front of cloud-based generative calls.
+
+That work is described in:
+
+- [[Semantic Graph Preprocessing Engine]]

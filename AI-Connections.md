@@ -133,3 +133,11 @@ Still remaining:
 Provider adapters may be smart, but measurement semantics stay in Djehuti.
 
 The AI can explain, summarize, and help navigate analysis results. It should not silently create new empirical claims that are not backed by stored data, measurement basis, provenance, and assumptions.
+
+## Local Preprocessing Direction
+
+For scaling and context control, Djehuti is moving toward a local semantic preprocessing layer that performs chunking, embedding, graph structuring, and retrieval before the external generative call.
+
+That architecture is defined in:
+
+- [[Semantic Graph Preprocessing Engine]]

@@ -209,6 +209,21 @@ Tools for system administrators to manage the platform.
 - [ ] Content moderation queue
 - [ ] System health and usage metrics
 
+### Epic 9 Ã¢â‚¬â€ Semantic Graph Preprocessing and Retrieval
+Establish a local semantic preprocessing layer that structures incoming text before any external generative model call.
+
+- [ ] Define the local ingestion record model for diagnostics, MUD, forum, and blog sources
+- [ ] Add chunking and tokenization pipeline with provenance preservation
+- [ ] Deploy a local embedding microservice for chunk and token embeddings
+- [ ] Add lexical dispersion scoring for polysemy detection
+- [ ] Split overloaded tokens into distinct semantic identifiers when dispersion thresholds are exceeded
+- [ ] Define heterogeneous graph schema for document, chunk, semantic, and token nodes
+- [ ] Add local graph insertion, update, and weighting logic
+- [ ] Implement dual-stage query preprocessing for strong co-occurrence retrieval and weak-link isolated sweep
+- [ ] Emit minimized context packets for external model calls
+- [ ] Integrate retrieval with Djehuti diagnostics, MUD systems, and community content surfaces
+- [ ] Measure latency, prompt-size reduction, and retrieval quality against the current direct-context approach
+
 ---
 
 ## Architecture Notes
@@ -218,4 +233,4 @@ Tools for system administrators to manage the platform.
 - **AI**: Papers tool AI agent shares the same model and tool infrastructure as the existing analyst
 - **Anonymous access**: Read endpoints require no auth; write endpoints require valid JWT
 
-See [[System Architecture]], [[Authentication and Identity]], [[Forum System]], [[Blog System]], [[Papers Tool]].
+See [[System Architecture]], [[Authentication and Identity]], [[Forum System]], [[Blog System]], [[Papers Tool]], [[Semantic Graph Preprocessing Engine]].

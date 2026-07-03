@@ -16,6 +16,7 @@
 - [[Data Library]]
 - [[Dataset Management Subsystem]]
 - [[Authentication and Identity|Authentication-and-Identity]]
+- [[Semantic Graph Preprocessing Engine]]
 - [[Testing and Current Status]]
 
 ## Working Parts
