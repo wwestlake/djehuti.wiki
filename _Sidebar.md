@@ -17,6 +17,7 @@
 - [[Dataset Management Subsystem]]
 - [[Authentication and Identity|Authentication-and-Identity]]
 - [[Semantic Graph Preprocessing Engine]]
+- [[Semantic Graph Phase 2: Local Embeddings and Storage|Semantic-Graph-Phase-2-Local-Embeddings-and-Storage]]
 - [[Testing and Current Status]]
 
 ## Working Parts

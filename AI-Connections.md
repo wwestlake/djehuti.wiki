@@ -141,3 +141,4 @@ For scaling and context control, Djehuti is moving toward a local semantic prepr
 That architecture is defined in:
 
 - [[Semantic Graph Preprocessing Engine]]
+- [[Semantic Graph Phase 2: Local Embeddings and Storage|Semantic-Graph-Phase-2-Local-Embeddings-and-Storage]]

@@ -180,3 +180,4 @@ Djehuti is also moving toward a local semantic preprocessing and retrieval layer
 That work is described in:
 
 - [[Semantic Graph Preprocessing Engine]]
+- [[Semantic Graph Phase 2: Local Embeddings and Storage|Semantic-Graph-Phase-2-Local-Embeddings-and-Storage]]

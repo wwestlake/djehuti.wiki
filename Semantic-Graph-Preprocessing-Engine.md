@@ -324,6 +324,8 @@ The semantic graph engine provides a shared local intelligence layer beneath tho
 - persist embedding references
 - begin lexical dispersion scoring
 
+See [[Semantic Graph Phase 2: Local Embeddings and Storage|Semantic-Graph-Phase-2-Local-Embeddings-and-Storage]].
+
 ### Phase 3: Semantic Graph Core
 
 - define heterogeneous node and edge schema
@@ -384,3 +386,4 @@ The engine succeeds when:
 - [[AI Connections]]
 - [[Ingestion and Data Sources]]
 - [[Project Plan|Project-Plan]]
+- [[Semantic Graph Phase 2: Local Embeddings and Storage|Semantic-Graph-Phase-2-Local-Embeddings-and-Storage]]
