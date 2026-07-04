@@ -348,6 +348,18 @@ See [[Semantic Graph Phase 2: Local Embeddings and Storage|Semantic-Graph-Phase-
 - add isolated weak-link sweep
 - emit minimized context packets
 
+### Phase 5A: ISD-Coupled Retrieval Control Layer
+
+After the core graph pipeline is functioning, Djehuti adds a trajectory-aware control layer on top of it.
+
+This layer does not replace the semantic graph. It modulates it using externally observable conversational signals:
+
+- drift-coupled anomaly sensitivity
+- curvature-dampened graph weighting
+- torsion-triggered rerouting into isolated semantic recovery
+
+See [[ISD-LiteSemRAG-Coupling-Roadmap]].
+
 ### Phase 6: Surface Integration
 
 - integrate with Djehuti diagnostic workflows
@@ -389,3 +401,4 @@ The engine succeeds when:
 - [[Ingestion and Data Sources]]
 - [[Project Plan|Project-Plan]]
 - [[Semantic Graph Phase 2: Local Embeddings and Storage|Semantic-Graph-Phase-2-Local-Embeddings-and-Storage]]
+- [[ISD-LiteSemRAG-Coupling-Roadmap]]

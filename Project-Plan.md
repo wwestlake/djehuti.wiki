@@ -229,6 +229,18 @@ Establish a local semantic preprocessing layer that structures incoming text bef
 
 **Phase 2 spec:** [[Semantic Graph Phase 2: Local Embeddings and Storage|Semantic-Graph-Phase-2-Local-Embeddings-and-Storage]]
 
+**Status update:** The practical Phase 2 foundation is already in place in code, including local embeddings, vector storage, retrieval, semantic split proposal generation, admin preview/apply tooling, audit history, worker visibility, and manual automation triggering.
+
+**Next execution wave:**
+
+- [ ] Add query-session state and trajectory observables for multi-turn retrieval
+- [ ] Add drift-coupled thresholding for semantic split sensitivity
+- [ ] Add curvature-aware weighting for co-occurrence traversal
+- [ ] Add torsion/stability-triggered isolated recovery routing
+- [ ] Add a multi-turn evaluation harness for trajectory-aware retrieval
+
+**Trajectory-aware roadmap:** [[ISD LiteSemRAG Coupling Roadmap|ISD-LiteSemRAG-Coupling-Roadmap]]
+
 ---
 
 ## Architecture Notes

@@ -37,6 +37,7 @@ This phase covers:
 - `pgvector` enablement
 - data-access functions for writing chunk embeddings
 - semantic nearest-neighbor retrieval using cosine distance
+- admin-side automation controls for proposal preview, targeted apply, batch apply, audit history, and manual worker triggering
 
 This phase does not yet complete:
 
@@ -167,9 +168,36 @@ Phase 2 is the storage and vector-retrieval bridge between:
 
 - [[Semantic Graph Preprocessing Engine]]
 - later graph construction and traversal work
+- the trajectory-aware control concepts outlined in [[ISD-LiteSemRAG-Coupling-Roadmap]]
 
 Without Phase 2, the semantic graph remains conceptual.
 With Phase 2, Djehuti gains a concrete local vector substrate that later graph logic can build on.
+
+## Current Implementation Status
+
+The current Djehuti implementation has already moved beyond the original Phase 2 minimum in several practical ways.
+
+Completed or substantially in place:
+
+- local embedding generation inside the F# backend
+- vector-backed chunk storage in PostgreSQL
+- nearest-neighbor semantic retrieval
+- semantic split proposal generation
+- admin preview of semantic split proposals
+- targeted application of individual proposals
+- batch application of selected proposal scopes
+- semantic admin audit history
+- worker status visibility and manual automation triggering
+
+This means the next highest-value work is no longer basic storage plumbing.
+
+The next step is trajectory-aware retrieval behavior:
+
+- query-session state
+- drift-aware split sensitivity
+- curvature-aware retrieval weighting
+- isolated recovery routing for unstable traversals
+- multi-turn evaluation and benchmark harnesses
 
 ## Follow-On Phases
 
@@ -184,6 +212,7 @@ After Phase 2, the next major layers are:
 ## Related Pages
 
 - [[Semantic Graph Preprocessing Engine]]
+- [[ISD LiteSemRAG Coupling Roadmap|ISD-LiteSemRAG-Coupling-Roadmap]]
 - [[System Architecture]]
 - [[AI Connections]]
 - [[Project Plan|Project-Plan]]
