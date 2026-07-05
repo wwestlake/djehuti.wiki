@@ -145,11 +145,18 @@ Each realm offers a short list of thematic backgrounds. Choosing one:
 
 Archetypes exist so that "a Medieval character" and "a Sci-Fi character" aren't the whole story — a Squire and a Hedge Witch should feel different from turn one, before either has played a single turn.
 
-### Point-buy pool
+### Dice-rolled base stats and bonus pool
 
-After the archetype bonus is applied, the player distributes a small pool of free points across the six stats, within a per-stat cap. This keeps the system readable (a handful of points, not a currency-like grind) while giving players a real choice at creation.
+**Revised:** the original design fixed a 6-point pool to spend across the six stats — but 6 points across 6 stats meant "1 in everything" was the effortless, obvious allocation, which quietly reproduced the exact "every stat is 1" flatness this whole system was built to get away from. Replaced with dice rolls, matching classic tabletop practice (3d6):
 
-Final stat value = base (1) + archetype bonus (0, 1, or 2) + player-allocated points, capped per stat.
+- Each of the six base stats is rolled independently: sum of three dice, 1-6 each (3d6, range 3-18).
+- A separate roll, using the same 3d6 method, determines the size of a **bonus point pool** (also range 3-18).
+- The player then distributes that bonus pool across the six stats however they like — no per-stat cap, no cap on the final value. A player can dump the whole pool into one stat if they want to build a specialist.
+- Rolling is one-shot: once a character is created the roll locks in. No reroll after creation (players can reroll before creating, since the roll and the character-create call are separate steps).
+
+Final stat value = rolled base (3-18) + archetype bonus (0, 1, or 2) + player-allocated bonus points (0 to the full pool size, no per-stat ceiling).
+
+Implementation: `POST /api/mud/characters/roll` rolls and holds the result server-side (in-memory, keyed by user id — not persisted, since losing an unfinished roll to a deploy just means rolling again) until the player calls `POST /api/mud/characters`, which validates the submitted allocation sums to exactly the held roll's bonus pool.
 
 ## Skills
 
@@ -350,7 +357,7 @@ This gives the game a durable foundation without introducing cross-realm leakage
 
 Resolved:
 
-- stats are point-assigned at creation via archetype bonus + a free point-buy pool, not grown by play
+- stats are set at creation via a 3d6 base roll per stat + archetype bonus + a 3d6-rolled bonus pool the player allocates, not grown by play
 - skills stay decorative for this pass; wiring them into real outcomes is deferred, not abandoned
 - currency is a single flat balance per (character, realm) — no tiered denominations
 
