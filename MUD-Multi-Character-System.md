@@ -52,10 +52,13 @@ The entitlement model should have two layers:
 
 Each realm grants one free character slot.
 
-With two launch realms, a free player can have:
+With five live realms, a free player can have one starter character in each:
 
-- one medieval character
-- one sci-fi character
+- Medieval
+- Sci-Fi
+- The Veil
+- The Wild March
+- The Drowned Reach
 
 This is not a shared free pool. It is one starter life per realm.
 
@@ -118,11 +121,7 @@ This keeps each character meaningful.
 
 ## Roleplay Stats
 
-Characters should support light roleplay-facing stats.
-
-The first stat model should stay readable and flexible rather than overly crunchy.
-
-Recommended starting stats:
+Characters support light roleplay-facing stats:
 
 - presence
 - wit
@@ -131,19 +130,30 @@ Recommended starting stats:
 - craft
 - guile
 
-These can influence:
+**Resolved:** stats are point-assigned at creation, not grown by play (see Character Creation and Archetypes below). All six stats currently function as flavor and future hooks — none of them are wired into a mechanical outcome yet. When that changes, this section should document exactly which check reads which stat.
 
-- dialogue and social checks
-- access to lore and knowledge options
-- crafting and repair choices
-- deception or subtlety options
-- faction and roleplay texture
+## Character Archetypes and Point-Buy Creation
+
+Every character in a realm used to be mechanically identical (every stat hardcoded to 1). Character creation now works in two layers:
+
+### Archetypes (background choice)
+
+Each realm offers a short list of thematic backgrounds. Choosing one:
+
+- applies a fixed stat bonus to two specific stats (not player-chosen — the archetype defines which two)
+- grants a themed starter item in place of a generic one
+
+Archetypes exist so that "a Medieval character" and "a Sci-Fi character" aren't the whole story — a Squire and a Hedge Witch should feel different from turn one, before either has played a single turn.
+
+### Point-buy pool
+
+After the archetype bonus is applied, the player distributes a small pool of free points across the six stats, within a per-stat cap. This keeps the system readable (a handful of points, not a currency-like grind) while giving players a real choice at creation.
+
+Final stat value = base (1) + archetype bonus (0, 1, or 2) + player-allocated points, capped per stat.
 
 ## Skills
 
-Skills should belong to the character, not the account.
-
-Recommended first skill groups:
+Skills belong to the character, not the account:
 
 - searching
 - crafting
@@ -153,7 +163,15 @@ Recommended first skill groups:
 - devices
 - survival
 
-Skills should support growth by use, discovery, training, rank, or authored progression events.
+**Resolved (for this pass):** skills stay decorative. Wiring skills into real outcomes (does Negotiation affect vendor prices, does Crafting affect craft success or quality, does Searching affect search results) is a distinct, larger mechanical project and was deliberately deferred rather than bolted on alongside character creation, currency, and portraits. This is the next open question once skills matter is picked back up: growth by use, discovery, training, rank, or a hybrid.
+
+## Character Appearance and Identity
+
+Beyond name and display name, characters support:
+
+- **Bio / description text** — a short free-text field the player sets, shown to other players via `examine <character>`. Separate from the portrait; either can exist without the other.
+- **Portrait image** — an optional uploaded image, shown on the character sheet and roster. Uploads go through the existing generic media system (`/api/media/upload-url` + `/api/media/confirm`, module `mud-character-portrait`, contextId = character id) rather than a bespoke upload path — the character record just stores the resulting URL.
+- **Earned title** — achievements already exist (mud-crafter, mud-realmwalker, mud-torchbearer, and others). The character sheet surfaces the highest-tier or most recent achievement as a displayed title next to the character's name. This is a display feature only; it does not change the underlying achievement system.
 
 ## Account Layer vs Character Layer
 
@@ -245,28 +263,25 @@ This keeps realm identity and economy clean.
 
 ## Realm Economies
 
-Each realm should support its own economy style.
+Each realm has its own currency, scoped per (character, realm) rather than per account. A character's home-realm currency has no meaning in a different realm reached through a Threshold portal — currency does not follow a character across realm boundaries.
 
-### Medieval / Fantasy
+**Resolved:** the original plan called for a tiered medieval currency (copper/silver/gold/gems as a harder premium layer). What actually shipped is simpler: one flat currency per realm, a single integer balance, no denominations. The names are flavor only — the underlying math is identical everywhere.
 
-The medieval side should support:
+- Medieval — **crowns**
+- Sci-Fi — **credits**
+- The Veil — **shards**
+- The Wild March — **resin marks**
+- The Drowned Reach — **pressure chits**
 
-- copper
-- silver
-- gold
-- gems as higher-value or rarer exchange
+There is no automatic or player-driven cross-realm conversion, and no tie-in to the real-money Patreon tier system — currency is earned entirely through play (selling to vendors, trading with other players).
 
-This supports everyday trade plus a harder premium-style currency layer inside the fiction.
+### Vendors
 
-### Sci-Fi
+Each realm's start room has an NPC vendor selling basic supplies and buying back crafted goods at a markup, so a brand-new character has an immediate, understandable reason to use currency without needing a quest system. Vendor catalogs are fully admin-editable (name, greeting, room, and per-item buy/sell prices) rather than hardcoded.
 
-The sci-fi side should support:
+### Starter Kit
 
-- credits
-
-Credits should feel digital, ledger-based, and native to terminals, implants, ship systems, or institutional control.
-
-There should be no automatic or player-driven cross-realm conversion at launch.
+New characters are granted a modest amount of their realm's currency plus their archetype's themed starter item at creation, so play begins with something to do (buy, sell, or hold) rather than an empty inventory and an empty wallet.
 
 ## Display Identity
 
@@ -277,9 +292,11 @@ At minimum that means:
 - character name
 - display name if we want a more presentational label
 - realm
-- rank or title
+- rank or earned achievement title
 - roleplay stats
 - skills
+- bio / description text
+- portrait image
 
 This allows a player like Bill Westlake to log into the site, choose a specific character, and then fully inhabit that character in play.
 
@@ -291,12 +308,14 @@ The multi-character system should introduce or support records for:
 - per-realm free starter eligibility
 - paid extra slot entitlements
 - optional Patreon-provided extra slot entitlements
-- character profiles
+- character profiles (including bio text and portrait URL)
 - character stats
 - character skills
+- character archetype/background selection
 - character inventory
-- character currency balances
+- character currency balances (per realm, not a single account wallet)
 - character realm association
+- vendors and their buy/sell catalogs
 
 This should be built so existing auth stays account-based while game persistence stays character-based and realm-aware.
 
@@ -329,13 +348,19 @@ This gives the game a durable foundation without introducing cross-realm leakage
 
 ## Open Design Decisions
 
-The following decisions still need explicit resolution during implementation:
+Resolved:
+
+- stats are point-assigned at creation via archetype bonus + a free point-buy pool, not grown by play
+- skills stay decorative for this pass; wiring them into real outcomes is deferred, not abandoned
+- currency is a single flat balance per (character, realm) — no tiered denominations
+
+Still open:
 
 - whether display name is editable independently from the character's canonical name
 - whether character deletion uses soft-delete and recovery or hard-delete only
 - whether extra Patreon slots can stack without limit or should cap at a defined maximum
-- whether stats are point-assigned at creation or grown by play
-- whether skills improve by use, authored unlocks, training systems, or a hybrid
+- whether skills improve by use, authored unlocks, training systems, or a hybrid, once skill-driven outcomes are picked up
+- whether vendor prices should ever vary by reputation or repeat-customer standing (raised in passing, not committed to)
 
 ## Related Pages
 
