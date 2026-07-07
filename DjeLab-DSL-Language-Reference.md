@@ -1,18 +1,20 @@
-# DjeLab DSL Language Reference
+# Spinoza Language Reference
 
-This page is written to teach the DjeLab DSL to an AI model (a user's own BYOK model, generating code for the DjeLab math tool) as well as to human contributors. It is also ingested into the semantic search index (source type `djelab-dsl-reference`) so a BYOK AI's `search_math_references` tool call can retrieve it directly.
+Spinoza is DjeLab's math computation language, named after the philosopher — his *Ethics* derived everything as strict logical consequence from a small set of definitions, which is the same spirit as a language with no mutable state and exactly one way to repeat computation (recursion).
 
-See [[DjeLab Architecture and Specification|DjeLab-Architecture-and-Specification-V2]] (in the research folder, not yet a wiki page) for how this DSL fits into the overall system: a user's own AI generates DjeLab DSL source text, which is reviewed and executed in a sandbox, with results graphed.
+This page is written to teach Spinoza to an AI model (a user's own BYOK model, generating code for the DjeLab math tool) as well as to human contributors. It is also ingested into the semantic search index (source type `djelab-dsl-reference`) so a BYOK AI's `search_math_references` tool call can retrieve it directly.
 
-## Why a custom DSL instead of arbitrary F#
+See [[DjeLab Architecture and Specification|DjeLab-Architecture-and-Specification-V2]] (in the research folder, not yet a wiki page) for how this language fits into the overall system: a user's own AI generates Spinoza source text, which is reviewed and executed in a sandbox, with results graphed.
 
-DjeLab programs are **not** arbitrary F#. The language is a small, purpose-built grammar whose only vocabulary is pure mathematical computation. There is no expression form for file I/O, network access, reflection, or mutable state — these aren't blocked by a guardrail pass over generated code, they simply have no representation in the grammar, so the parser cannot produce them in the first place. The only way to repeat computation is recursion (`let rec`); there is no loop construct.
+## Why Spinoza instead of arbitrary F#
 
-Because the language is *interpreted* rather than compiled, a DjeLab program can run directly inside the Blazor WebAssembly client with no dynamic compilation step — the interpreter itself is ordinary, statically-compiled F# code.
+Spinoza programs are **not** arbitrary F#. The language is a small, purpose-built grammar whose only vocabulary is pure mathematical computation. There is no expression form for file I/O, network access, reflection, or mutable state — these aren't blocked by a guardrail pass over generated code, they simply have no representation in the grammar, so the parser cannot produce them in the first place. The only way to repeat computation is recursion (`let rec`); there is no loop construct.
+
+Because the language is *interpreted* rather than compiled, a Spinoza program can run directly inside the Blazor WebAssembly client with no dynamic compilation step — the interpreter itself is ordinary, statically-compiled F# code.
 
 ## Program structure
 
-A DjeLab program is a single expression. Idiomatic programs are a chain of `let`/`let rec` bindings ending in a final expression to evaluate:
+A Spinoza program is a single expression. Idiomatic programs are a chain of `let`/`let rec` bindings ending in a final expression to evaluate:
 
 ```
 let a = 1 in
@@ -172,7 +174,7 @@ isEven(4) && isEven(10)
 ```
 `=> true`
 
-## Common mistakes to avoid when generating DjeLab code
+## Common mistakes to avoid when generating Spinoza code
 
 - Every `let`/`let rec` needs a matching `in` — there is no implicit statement termination.
 - Function calls always need parentheses: `sin(x)`, not `sin x`.
@@ -184,4 +186,4 @@ isEven(4) && isEven(10)
 
 ## Status
 
-This reflects the DSL as of its first implementation (arithmetic, booleans, vectors, `let`/`let rec`, lambdas, `if`, a small math built-in library). Planned next: native matrices/tensors, complex numbers, explicit dimensional operators (element-wise vs. matrix operations), and slicing. This page should be updated alongside those changes so it stays accurate for both human readers and AI retrieval.
+This reflects Spinoza as of its first implementation (arithmetic, booleans, vectors, `let`/`let rec`, lambdas, `if`, a small math built-in library). Planned next: native matrices/tensors, complex numbers, explicit dimensional operators (element-wise vs. matrix operations), and slicing. This page should be updated alongside those changes so it stays accurate for both human readers and AI retrieval.
