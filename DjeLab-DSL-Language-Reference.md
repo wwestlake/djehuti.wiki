@@ -35,6 +35,8 @@ There is no statement/expression distinction and no semicolons — everything is
 
 There is no complex number type yet (also a planned extension).
 
+There is no unit/void/nothing value. Every branch of an `if` — including a branch that just means "stop" or "done, nothing more to do" — must evaluate to a real Number, Bool, Vector, or Function. `if x > limit then () else ...` does not parse: `()` is not a value here. When a recursive loop needs to terminate, the terminal branch should return whatever the loop already returns on every other branch (e.g. the final `x`, or an accumulated Vector), not an empty placeholder.
+
 ## Grammar and operator precedence
 
 From lowest to highest precedence:
@@ -207,6 +209,7 @@ isEven(4) && isEven(10)
 - `^` is right-associative, unlike `+`/`-`/`*`/`/`.
 - A program is one expression, not a sequence of top-level statements — everything nests inside the final `let ... in`.
 - `emit` returns whatever you passed it, not a loop counter — `loop(emit([i, y]) + 1)` tries to add 1 to a vector and errors. Sequence it instead: `let dummy = emit([i, y]) in loop(i + 1)`.
+- There is no `()`/unit value — a terminal `if` branch that means "stop" must still return a real value of the same kind every other branch returns, e.g. `if i == 60 then i else ...`, not `if i == 60 then () else ...`.
 
 ## Status
 
