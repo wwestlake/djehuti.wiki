@@ -111,10 +111,33 @@ len(v)           -- element count
 | `min`, `max` | 2 | Minimum/maximum of two numbers |
 | `atan2` | 2 | Two-argument arctangent |
 | `len` | 1 | Vector element count |
+| `emit` | 1 | Streams a point to a live chart; see below |
 | `pi` | (constant, not a call) | 3.14159... |
 | `e` | (constant, not a call) | 2.71828... |
 
 There is no built-in `reduce`/`map`/`fold` over vectors yet — write a `let rec` helper (see the dot-product example below).
+
+## Live plotting with `emit`
+
+`emit(point)` is the one deliberate exception to "Spinoza has no side effects": when a program runs in a Graph pane (not just discussed in chat), every `emit` call streams `point` out to that pane's live chart the instant it happens, while the rest of the program keeps running — a simulation traces out point by point instead of only showing a final answer. Programs run in a dedicated Web Worker (a second, independent .NET WASM runtime instance), so a long or non-terminating simulation blocks only its own worker, never the page, and each open graph pane owns its own worker so multiple simulations never cross-talk.
+
+`emit` returns its argument unchanged, so it composes inline without needing a sequencing construct; the common idiom is `let dummy = emit(...) in ...` to call it purely for the side effect. `point` is usually a 2-vector `[x, y]` or 3-vector `[x, y, z]` — the Graph pane's chart type decides how it's interpreted: 2-vectors for line/scatter/bar/histogram, 3-vectors for the 3D scatter/surface types — but a bare number also works (the pane auto-assigns an increasing x). A program meant to be plotted needs to be pasted into a Graph pane and run there; it can't be executed from chat.
+
+**Live sine wave** (2D line chart):
+```
+let rec loop i =
+    if i == 60 then i
+    else (let dummy = emit([i, sin(i / 5)]) in loop(i + 1))
+in loop(0)
+```
+
+**Live 3D helix** (scatter3d chart):
+```
+let rec loop i =
+    if i == 60 then i
+    else (let dummy = emit([cos(i / 4), sin(i / 4), i / 10]) in loop(i + 1))
+in loop(0)
+```
 
 ## Semantics notes
 
@@ -183,6 +206,7 @@ isEven(4) && isEven(10)
 - There is no complex number type yet.
 - `^` is right-associative, unlike `+`/`-`/`*`/`/`.
 - A program is one expression, not a sequence of top-level statements — everything nests inside the final `let ... in`.
+- `emit` returns whatever you passed it, not a loop counter — `loop(emit([i, y]) + 1)` tries to add 1 to a vector and errors. Sequence it instead: `let dummy = emit([i, y]) in loop(i + 1)`.
 
 ## Status
 
