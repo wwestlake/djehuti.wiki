@@ -21,6 +21,7 @@
 - [[ISD LiteSemRAG Coupling Roadmap|ISD-LiteSemRAG-Coupling-Roadmap]]
 - [[DjeLab Learning Mode|DjeLab-Learning-Mode]]
 - [[Djehuti Teacher|Djehuti-Teacher]]
+- [[Djehuti Teacher Tech Spec|Djehuti-Teacher-Tech-Spec]]
 - [[Server Capacity and Operational Guardrails]]
 - [[Testing and Current Status]]
 
