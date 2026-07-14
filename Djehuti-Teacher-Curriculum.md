@@ -10,6 +10,8 @@ Each course is a single `lesson_plans` row (see `LessonPlanRepository.fs`) — o
 |---|---|---|
 | Using Djehuti Teacher (meta/how-to) | Published | — |
 | Algebra I: Foundations | Published | 10 |
+| Calculus I: Foundations | Published | 10 |
+| Newtonian Mechanics: Foundations | Published | 9 |
 
 ## Algebra I: Foundations
 
@@ -29,6 +31,41 @@ First subject-matter course. Scoped to a self-paced "Algebra 1" foundation — t
 10. **Exponents, Polynomials & an Introduction to Factoring** — exponent rules, adding/multiplying polynomials, factoring simple trinomials.
 
 Each topic includes a worked example and at least one "try it yourself" practice problem with the answer given below it (no auto-grading yet — that's gated on the quiz-engine work in the Tech Spec's sequencing plan).
+
+## Calculus I: Foundations
+
+Second math course, natural sequel to Algebra I (assumes that level of algebra fluency — functions, graphing, factoring). Scoped to a standard single-variable "Calculus I" first pass, per typical university syllabi (e.g. MIT 18.01SC): limits → derivatives and their rules/applications → an introduction to integrals, stopping at the Fundamental Theorem of Calculus rather than continuing into techniques of integration, series, or multivariable calculus.
+
+**Outline:**
+
+1. **What Is a Limit? Intuition and Notation** — the idea of "approaching" a value, one- and two-sided limits, reading limit notation.
+2. **Computing Limits: Laws, Algebraic Tricks & Continuity** — limit laws, factoring/rationalizing to resolve indeterminate forms, what continuity means.
+3. **The Derivative as a Rate of Change** — the difference quotient, the derivative as instantaneous slope, connecting back to Algebra I's slope work.
+4. **Derivative Rules: Power, Product & Quotient** — mechanical differentiation rules and when to use each.
+5. **The Chain Rule** — differentiating compositions of functions, the rule most beginners find hardest to spot.
+6. **Implicit Differentiation & Related Rates** — differentiating equations not solved for y, real-world rate problems.
+7. **Applications of Derivatives: Extrema & Optimization** — critical points, the first derivative test, optimization word problems.
+8. **Antiderivatives and Indefinite Integrals** — reversing differentiation, the `+C`, basic integration rules.
+9. **The Definite Integral & Riemann Sums** — area under a curve, sums as an approximation, notation.
+10. **The Fundamental Theorem of Calculus** — why differentiation and integration are inverses, evaluating definite integrals directly.
+
+Same content shape as Algebra I: worked examples plus "try it yourself" problems with answers inline, no auto-grading yet.
+
+## Newtonian Mechanics: Foundations
+
+First science course. Deliberately kept **algebra-based**, not calculus-based (the AP Physics 1 / intro-conceptual-mechanics tradition, not the calculus-based Physics C tradition) — its only prerequisite is Algebra I, so it doesn't force students through Calculus I first. Calculus connections (e.g. velocity as the derivative of position) are called out as asides where natural, not required to follow the course.
+
+**Outline:**
+
+1. **Vectors: The Language of Motion** — scalars vs. vectors, components, adding vectors.
+2. **Kinematics in One Dimension** — position, velocity, acceleration, the constant-acceleration equations.
+3. **Vectors & Kinematics in Two Dimensions (Projectile Motion)** — independence of horizontal/vertical motion, range and max height.
+4. **Newton's Three Laws of Motion** — inertia, F=ma, action-reaction, free-body diagrams.
+5. **Applying Newton's Laws: Friction & Circular Motion** — static/kinetic friction, centripetal force.
+6. **Work and Energy** — work as force times displacement, kinetic energy, the work-energy theorem.
+7. **Conservation of Energy** — potential energy, conservative forces, solving problems via energy instead of forces.
+8. **Momentum and Collisions** — momentum, impulse, elastic vs. inelastic collisions.
+9. **Rotational Motion & Torque (Introduction)** — angular analogues of linear kinematics, torque, moment of inertia at a conceptual level.
 
 ## Next candidates (not yet built)
 
