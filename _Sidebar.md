@@ -22,6 +22,7 @@
 - [[DjeLab Learning Mode|DjeLab-Learning-Mode]]
 - [[Djehuti Teacher|Djehuti-Teacher]]
 - [[Djehuti Teacher Tech Spec|Djehuti-Teacher-Tech-Spec]]
+- [[Djehuti Teacher Curriculum|Djehuti-Teacher-Curriculum]]
 - [[Server Capacity and Operational Guardrails]]
 - [[Testing and Current Status]]
 
