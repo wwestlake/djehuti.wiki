@@ -19,6 +19,8 @@
 - [[Semantic Graph Preprocessing Engine]]
 - [[Semantic Graph Phase 2: Local Embeddings and Storage|Semantic-Graph-Phase-2-Local-Embeddings-and-Storage]]
 - [[ISD LiteSemRAG Coupling Roadmap|ISD-LiteSemRAG-Coupling-Roadmap]]
+- [[DjeLab Learning Mode|DjeLab-Learning-Mode]]
+- [[Djehuti Teacher|Djehuti-Teacher]]
 - [[Server Capacity and Operational Guardrails]]
 - [[Testing and Current Status]]
 
