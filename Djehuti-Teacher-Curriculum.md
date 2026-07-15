@@ -12,6 +12,7 @@ Each course is a single `lesson_plans` row (see `LessonPlanRepository.fs`) — o
 | Algebra I: Foundations | Published | 10 |
 | Calculus I: Foundations | Published | 10 |
 | Newtonian Mechanics: Foundations | Published | 9 |
+| Music Theory Basics | Published | 10 |
 
 ## Algebra I: Foundations
 
@@ -66,6 +67,23 @@ First science course. Deliberately kept **algebra-based**, not calculus-based (t
 7. **Conservation of Energy** — potential energy, conservative forces, solving problems via energy instead of forces.
 8. **Momentum and Collisions** — momentum, impulse, elastic vs. inelastic collisions.
 9. **Rotational Motion & Torque (Introduction)** — angular analogues of linear kinematics, torque, moment of inertia at a conceptual level.
+
+## Music Theory Basics
+
+First course to use the [[Djehuti Teacher Music Theory|Djehuti-Teacher-Music-Theory]] section — deliberately mixes topic kinds (plain text, notation, piano, fretboard, circle of fifths) so it exercises every interactive tool the section supports, not just staff notation. Standard beginner sequence: pitch → keyboard → staff/clef → rhythm → scales → intervals → key signatures/circle of fifths → chords → guitar → reading a full melody.
+
+**Outline:**
+
+1. **What Is Music Theory? Pitch and the Musical Alphabet** (text) — the 12 notes, sharps/flats, why theory is just vocabulary for what you already hear.
+2. **The Piano Keyboard: Half Steps and Whole Steps** (piano diagram) — white/black key pattern, half vs. whole steps, clickable keyboard.
+3. **The Staff, Clefs, and Note Names** (notation) — lines/spaces, treble clef, reading note names off the staff.
+4. **Rhythm and Note Duration** (text + notation) — whole/half/quarter/eighth notes, time signatures.
+5. **Major Scales** (notation) — the whole-whole-half-whole-whole-whole-half pattern, C major scale on the staff.
+6. **Intervals** (text) — distance between two notes, naming intervals, why they're the building blocks of scales and chords.
+7. **Key Signatures and the Circle of Fifths** (circle of fifths diagram) — what a key signature means, how the circle organizes every key.
+8. **Triads and Basic Chords** (notation) — stacking thirds, major vs. minor triads.
+9. **The Guitar Fretboard: Notes and Basic Shapes** (fretboard diagram) — where notes live on the neck, open-position chord shapes.
+10. **Putting It Together: Reading a Melody with Lyrics** (notation) — a full simple tune, notes and lyrics together, review of everything above.
 
 ## Next candidates (not yet built)
 
