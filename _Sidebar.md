@@ -8,6 +8,7 @@
 - [[Measurement Core]]
 - [[Protocol Engine]]
 - [[AI Connections]]
+- [[AI Provider Strategy|AI-Provider-Strategy]]
 - [[Storage Monad]]
 - [[Ingestion and Data Sources]]
 - [[JSON Interop]]
@@ -25,6 +26,9 @@
 - [[Djehuti Teacher Curriculum|Djehuti-Teacher-Curriculum]]
 - [[Djehuti Teacher Music Theory|Djehuti-Teacher-Music-Theory]]
 - [[Djehuti Architect|Djehuti-Architect]]
+- [[Helper System Architecture|DjeLab-HelperSystem-Architecture]]
+- [[Multi-Provider API Keys|DjeLab-MultiProvider-APIKeys]]
+- [[S3 Migration Infrastructure|DjeLab-S3-Migration-Infrastructure]]
 - [[Server Capacity and Operational Guardrails]]
 - [[Testing and Current Status]]
 

@@ -19,6 +19,10 @@ Underlying principle carried from the existing scaffold: diagrams and documentat
 - **Diagram generation** (`Services/MermaidGenerator.cs`) — pure projection: model → Mermaid C4Container text → rendered SVG. Verified live in-browser against a hand-authored sample model of djehuti's own architecture. Sanitizes ids/labels since they're expected to eventually come from AI-generated or repo-derived data, not just hand-typed JSON. Scoped to the container view only so far — no actor/person element yet (the model has no end-user concept, and reading a repo alone can't discover "the user" from source).
 - Every model built so far is hand-authored in `Services/SampleModels.cs` — no AI generation, no persistence, exist yet.
 
+## Resolved: AI provider strategy
+
+**BYOK scope is settled (2026-07-18): Architect uses the standard cross-tool [[AI Provider Strategy|AI-Provider-Strategy]]**, not a bespoke scheme. WebLLM first (free, no key, browser-only — fails on older browsers/no WebGPU), Ollama as a free local fallback/direct choice, BYOK (OpenAI officially supported, other providers best-effort) always available. Whether the small local WebLLM model is actually capable enough for code-scanning tasks specifically (vs. needing to steer users toward Ollama/BYOK for that workload) is still open — see below.
+
 ## Open questions (unresolved — do not assume answered)
 
 - **How does the AI get the source code?** Candidates: paste a GitHub repo URL and clone/read server-side, upload a zip through the browser, or direct filesystem/git access on the server (as Cyberscope already has for its own analysis). Could be more than one over time — which comes first?
@@ -26,7 +30,7 @@ Underlying principle carried from the existing scaffold: diagrams and documentat
 - **What "a language built in to help it build architecture" means, precisely.** Two live interpretations, not yet disambiguated with the user:
   - (a) the AI is given a set of tools to explore a codebase interactively (list files, read a file, search for a symbol) so it can navigate a large repo instead of needing the whole thing dumped into one prompt — reuses the BYOK plumbing from Teacher; or
   - (b) an actual architecture description language (in the spirit of Structurizr's DSL) that the AI writes to as its output format, distinct from the tool-access question entirely.
-- **BYOK scope** — same posture as Teacher (officially support OpenAI only, other provider keys accepted as best-effort/placeholder), or genuine multi-provider support from day one, since code-scanning may need larger context windows or specific model capabilities not all providers offer?
+- **Whether WebLLM's small local model is viable for code-scanning specifically.** The AI Provider Strategy is settled at the cross-tool level, but code-scanning/diagram-generation is a heavier reasoning task than DjeLab/Teacher's existing WebLLM use cases — may need to lean on Ollama/BYOK more heavily for this particular feature. Not yet decided.
 
 ## Not yet designed
 
